@@ -419,7 +419,7 @@ G2L_MODULES[G2L["4"]] = {
 	Closure = function()
 		-- Para travar a versao do lister, troque "main" por um SHA de commit.
 		-- (Confirme tambem que o arquivo remoto e o lister de fato, e nao uma copia deste modulo.)
-		local REF = "96c9f66522f108b251044cfe972a34bd3270633d"
+		local REF = "ec937fc0199d940f0563394f282e81fb3eeb62fd"
 		local URL = "https://raw.githubusercontent.com/Crack-rbx/KantHub/" .. REF .. "/Modules/ListScripts.lua"
 		local CHUNK_NAME = "=KantHub/Lister"
 		local MAX_SOURCE_BYTES = 262144 -- 256 KB
