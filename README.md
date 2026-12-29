@@ -174,5 +174,5 @@ Modification, redistribution, commercialization, incorporation into other produc
 *Transparency. Simplicity. Control.*
 
 Developed and maintained by **TavSS & Crack-RBX**.
-
+<a href="https://rscripts.net/user/crackrbx" target="_blank"><img alt="crackrbx on Rscripts" loading="lazy" width="360" height="132" src="https://rscripts.net/api/embed/user/crackrbx?theme=dark" /></a>
 </div>
