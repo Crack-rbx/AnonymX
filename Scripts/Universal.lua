@@ -97,7 +97,7 @@ G2L_MODULES[G2L["6"]] = {
 Closure = function()
     local script = G2L["6"];local Loader = {}
 
-local URL          = "https://kant-hub-auth.vercel.app/private/UIEngine.lua"
+local URL          = "https://raw.githubusercontent.com/Crack-rbx/KantHub/c095b5d232e4d14f7e93317058d61303f760f644/Modules/UI-Engine.lua"
 local RETRY_DELAY  = 0.75
 local MAX_ATTEMPTS = 3
 
@@ -426,60 +426,53 @@ end
 
 local function CreateSettingsTab(UI, window, Config)
 	local tab = window:CreateTab("Settings")
+
+	Config.Settings = Config.Settings or {}
 	local config = Config.Settings
 
-	UI.Toggle(tab, "Enable Fullbright", config, "Fullbright", function(enabled)
-		config.Fullbright = enabled
-		CallOthers("Fullbright", "Fullbright toggle", enabled)
-	end)
+	-- Without this the keybind would show "P" while the menu still uses RightControl
+	if typeof(config.MenuKey) ~= "EnumItem" then
+		config.MenuKey = Enum.KeyCode.RightControl
+	end
 
-	UI.Toggle(tab, "Enable Anti-AFK", config, "AntiAFK", function(enabled)
-		config.AntiAFK = enabled
-		CallOthers("AntiAFK", "Anti-AFK toggle", enabled)
-	end)
+	-- The keybind callback only fires on rebind, so apply the saved key now
+	local function applyMenuKey(key: Enum.KeyCode): boolean
+		local windowReference = State.Window or window
+		local setMenuKey = GetOptionalMethod(windowReference, "SetMenuKey")
+		if not setMenuKey then
+			warn("[KantHub] UI window does not expose SetMenuKey.")
+			return false
+		end
 
+		SafeCall("Update menu key", setMenuKey, windowReference, key)
+		return true
+	end
+
+	applyMenuKey(config.MenuKey)
+
+	local function addFeatureToggle(title: string, key: string, module: string, label: string)
+		UI.Toggle(tab, title, config, key, function(enabled)
+			config[key] = enabled
+			CallOthers(module, label .. " toggle", enabled)
+			notify(window, "Info", label .. (enabled and " enabled" or " disabled"))
+		end)
+	end
+
+	tab:CreateSection("Gameplay")
+	addFeatureToggle("Fullbright", "Fullbright", "Fullbright", "Fullbright")
+	addFeatureToggle("Anti-AFK", "AntiAFK", "AntiAFK", "Anti-AFK")
+
+	tab:CreateSection("Interface")
 	UI.Keybind(
 		tab,
 		"Menu Toggle Key",
-		"Set the key used to open or close the interface.",
+		"Click, then press a key. Esc cancels.",
 		config.MenuKey,
 		function(key)
 			config.MenuKey = key
-
-			local windowReference = State.Window
-			if not windowReference then
-				return
+			if applyMenuKey(key) then
+				notify(window, "Success", "Menu key updated", key.Name)
 			end
-
-			local setMenuKey = GetOptionalMethod(windowReference, "SetMenuKey")
-
-			if setMenuKey then
-				SafeCall("Update menu key", setMenuKey, windowReference, key)
-				return
-			end
-
-			-- A engine não expõe SetMenuKey: registra um atalho extra que
-			-- alterna o menu. A tecla original (RightControl) continua válida.
-			local register = GetOptionalMethod(windowReference, "RegisterHotkey")
-			local unregister = GetOptionalMethod(windowReference, "UnregisterHotkey")
-
-			if not register then
-				warn("[KantHub] UI window does not expose SetMenuKey/RegisterHotkey.")
-				return
-			end
-
-			if unregister then
-				SafeCall("Remove old menu hotkey", unregister, windowReference, "KantHubMenuToggle")
-			end
-
-			SafeCall("Register menu hotkey", register, windowReference, {
-				Name = "KantHubMenuToggle",
-				Key = key,
-				Callback = function()
-					local toggle = GetOptionalMethod(windowReference, "ToggleMenu")
-					if toggle then toggle(windowReference) end
-				end,
-			})
 		end
 	)
 
@@ -489,6 +482,17 @@ end
 local function CreateCreditsTab(window)
 	local tab = window:CreateTab("Credits")
 
+	local function addLink(title: string, url: string)
+		local button = tab:CreateButton(title, (url:gsub("^https://", "")), function()
+			if typeof(setclipboard) == "function" and pcall(setclipboard, url) then
+				notify(window, "Success", "Link copied", url)
+			else
+				notify(window, "Info", title, url)
+			end
+		end)
+		button.Text = "Copy"
+	end
+
 	tab:CreateCard(
 		"Credits",
 		"This hub was carefully crafted to deliver a smooth, reliable, and consistent user experience."
@@ -497,14 +501,10 @@ local function CreateCreditsTab(window)
 			.. "\n• TavssDev: Core development."
 	)
 
-	tab:CreateCard(
-		"Official Sources",
-		"Refer to the official project sources below to access the original code and verify the latest published versions."
-			.. "\n\nScriptBlox Profile:"
-			.. "\nhttps://scriptblox.com/u/Crack_rbx"
-			.. "\n\nGitHub Repository:"
-			.. "\nhttps://github.com/Crack-rbx/Scripts"
-	)
+	tab:CreateSection("Official Sources")
+	addLink("ScriptBlox Profile", "https://scriptblox.com/u/CrackRBX")
+	addLink("RScript Profile", "https://rscripts.net/@crackrbx")
+	addLink("GitHub Repository", "https://github.com/Crack-rbx/KantHub/")
 
 	return tab
 end
