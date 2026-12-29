@@ -303,14 +303,13 @@ local function CreateOverlayTab(UI, window, Config)
 	local tab = window:CreateTab("ESP")
 	local config = Config.ESP
 
-	tab:CreateCard(
-		"Wallhack & ESP",
-		"ESP (Extra Sensory Perception) provides visual information about other players, including their positions, even when they are behind obstacles."
-	)
+	tab:CreateSection("Control")
 
 	UI.Toggle(tab, "Enable ESP",            config, "ESPEnabled")
 	UI.Toggle(tab, "Enable Bounding Boxes", config, "ESPBox")
 	UI.Toggle(tab, "Enable Tracers",        config, "ESPTracer")
+
+	tab:CreateSection("Settings")
 
 	UI.Dropdown(
 		tab,
@@ -336,9 +335,14 @@ local function CreateAimTab(UI, window, Config)
 	local tab = window:CreateTab("Aimbot")
 	local config = Config.Aimbot
 
+	tab:CreateSection("Control")
+
 	UI.Toggle(tab, "Enable Aimbot",    config, "AimbotEnabled")
-	UI.Toggle(tab, "Visibility Check", config, "VisibleCheck")
 	UI.Toggle(tab, "Enable Team Check", config, "TeamCheck")
+
+	UI.Toggle(tab, "Visibility Check", config, "VisibleCheck")
+	
+	tab:CreateSection("Settings")
 
 	UI.Dropdown(
 		tab,
@@ -371,26 +375,22 @@ local function CreateAimTab(UI, window, Config)
 
 	UI.Toggle(tab, "Show FOV Indicator", config, "ShowFOV")
 
-	UI.Color(
-		tab,
-		"FOV Indicator Color",
-		"Set the color of the field-of-view indicator.",
-		config,
-		"FOVColor"
-	)
-
 	return tab
 end
-
+		
 local function CreateMovementTab(UI, window, Config)
 	local tab = window:CreateTab("Movement")
 	local fly = Config.Fly
 
+	tab:CreateSection("Control")
+			
 	UI.Toggle(tab, "Enable Flight", fly, "FLY_ENABLE", function(enabled)
 		fly.FLY_ENABLE = enabled
 		CallMovement("SetFlyEnabled", "Set fly enabled", enabled)
 	end)
 
+	tab:CreateSection("Settings")
+			
 	UI.Keybind(
 		tab,
 		"Flight Toggle Key",
