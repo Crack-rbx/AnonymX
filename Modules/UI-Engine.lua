@@ -1,4 +1,4 @@
---
+--2
 local UserInputService = game:GetService("UserInputService")
 local TweenService     = game:GetService("TweenService")
 local HttpService      = game:GetService("HttpService")
@@ -24,32 +24,37 @@ Config.Animation = {
 -- All colors used by the components are defined here-no
 -- "magic" colors scattered throughout the components (see the THEME section below).
 Config.Theme = {
-	-- 60% fundo, 30% superfícies, 10% destaque. Neutros com matiz azulado.
-	Background = Color3.fromRGB(24, 26, 32),
-	TopBar = Color3.fromRGB(30, 33, 41),
-	Sidebar = Color3.fromRGB(28, 30, 38),
-	Card = Color3.fromRGB(36, 39, 48),
-	CardHover = Color3.fromRGB(44, 48, 58),
-	Border = Color3.fromRGB(56, 61, 74),
-	BorderActive = Color3.fromRGB(96, 104, 124),
-	Text = Color3.fromRGB(242, 244, 250),
-	SecondaryText = Color3.fromRGB(170, 176, 190),
-	DisabledText = Color3.fromRGB(118, 124, 138),
-	Accent = Color3.fromRGB(128, 160, 255),
-	AccentHover = Color3.fromRGB(148, 176, 255),
-	Toggle = Color3.fromRGB(66, 71, 86),
-	Button = Color3.fromRGB(50, 54, 66),
-	ButtonHover = Color3.fromRGB(60, 65, 79),
-	Scrollbar = Color3.fromRGB(96, 104, 124),
-	Floating = Color3.fromRGB(30, 33, 41),
-	Danger = Color3.fromRGB(68, 32, 38),
-	DangerText = Color3.fromRGB(255, 138, 138),
-	ThumbOn = Color3.fromRGB(18, 22, 36),
-	ThumbOff = Color3.fromRGB(214, 218, 228),
-	OnAccentText = Color3.fromRGB(18, 22, 36),
-	Success = Color3.fromRGB(96, 208, 140),
-	Warning = Color3.fromRGB(236, 190, 84),
-	Info = Color3.fromRGB(124, 170, 255),
+	Background    = Color3.fromRGB(5, 5, 5),
+	TopBar        = Color3.fromRGB(10, 10, 10),
+	Sidebar       = Color3.fromRGB(8, 8, 8),
+	Card          = Color3.fromRGB(12, 12, 12),
+	CardHover     = Color3.fromRGB(16, 16, 16),
+	Border        = Color3.fromRGB(28, 28, 28),
+	BorderActive  = Color3.fromRGB(60, 60, 60),
+	Text          = Color3.fromRGB(240, 240, 240),
+	SecondaryText = Color3.fromRGB(150, 150, 150),
+	DisabledText  = Color3.fromRGB(90, 90, 90),
+	Accent        = Color3.fromRGB(255, 255, 255),
+	AccentHover   = Color3.fromRGB(220, 220, 220),
+	Toggle        = Color3.fromRGB(25, 25, 25),
+	Button        = Color3.fromRGB(24, 24, 24),
+	ButtonHover   = Color3.fromRGB(32, 32, 32),
+	Scrollbar     = Color3.fromRGB(50, 50, 50),
+
+	-- Added in this refactoring to remove hardcoded colors that
+	-- did not match the theme (CloseButton, FloatingOpenBtn, Toggle, and
+	-- the selected option in the dropdown):
+	Floating      = Color3.fromRGB(8, 8, 8),
+	Danger        = Color3.fromRGB(30, 12, 12),
+	DangerText    = Color3.fromRGB(255, 90, 90),
+	ThumbOn       = Color3.fromRGB(0, 0, 0),
+	ThumbOff      = Color3.fromRGB(180, 180, 180),
+	OnAccentText  = Color3.fromRGB(0, 0, 0),
+
+	-- Added for the notification / dialog / status systems.
+	Success       = Color3.fromRGB(80, 200, 120),
+	Warning       = Color3.fromRGB(230, 180, 60),
+	Info          = Color3.fromRGB(90, 160, 255),
 }
 
 -- NOTE: The background transparency API uses 0..1 (the native standard for
@@ -63,7 +68,11 @@ Config.Theme = {
 -- developer calls UI:SetThemePreset(name). Each preset only needs to list
 -- the keys it wants to override; SetTheme() already merges over the base Theme.
 Config.ThemePresets = {
-	Dark = {}, -- o tema base já é o escuro
+	Dark = {
+		Background = Color3.fromRGB(5, 5, 5), TopBar = Color3.fromRGB(10, 10, 10),
+		Sidebar = Color3.fromRGB(8, 8, 8), Card = Color3.fromRGB(12, 12, 12),
+		Accent = Color3.fromRGB(255, 255, 255), OnAccentText = Color3.fromRGB(0, 0, 0),
+	},
 	Midnight = {
 		Background = Color3.fromRGB(8, 10, 18), TopBar = Color3.fromRGB(12, 15, 26),
 		Sidebar = Color3.fromRGB(10, 13, 22), Card = Color3.fromRGB(15, 18, 30),
@@ -71,31 +80,12 @@ Config.ThemePresets = {
 		OnAccentText = Color3.fromRGB(255, 255, 255),
 	},
 	Light = {
-		Background = Color3.fromRGB(244, 245, 250),
-		TopBar = Color3.fromRGB(234, 236, 244),
-		Sidebar = Color3.fromRGB(238, 240, 247),
-		Card = Color3.fromRGB(253, 253, 255),
-		CardHover = Color3.fromRGB(244, 246, 252),
-		Border = Color3.fromRGB(214, 218, 230),
-		BorderActive = Color3.fromRGB(150, 156, 176),
-		Text = Color3.fromRGB(34, 37, 48),
-		SecondaryText = Color3.fromRGB(86, 92, 110),
-		DisabledText = Color3.fromRGB(140, 145, 160),
-		Accent = Color3.fromRGB(58, 88, 196),
-		AccentHover = Color3.fromRGB(46, 72, 170),
-		Toggle = Color3.fromRGB(196, 201, 216),
-		Button = Color3.fromRGB(230, 233, 242),
-		ButtonHover = Color3.fromRGB(218, 222, 234),
-		Scrollbar = Color3.fromRGB(160, 166, 186),
-		Floating = Color3.fromRGB(253, 253, 255),
-		Danger = Color3.fromRGB(252, 228, 230),
-		DangerText = Color3.fromRGB(176, 32, 44),
-		ThumbOn = Color3.fromRGB(253, 253, 255),
-		ThumbOff = Color3.fromRGB(253, 253, 255),
-		OnAccentText = Color3.fromRGB(253, 253, 255),
-		Success = Color3.fromRGB(26, 128, 72),
-		Warning = Color3.fromRGB(146, 98, 0),
-		Info = Color3.fromRGB(36, 100, 200),
+		Background = Color3.fromRGB(245, 245, 248), TopBar = Color3.fromRGB(235, 235, 240),
+		Sidebar = Color3.fromRGB(238, 238, 242), Card = Color3.fromRGB(255, 255, 255),
+		Border = Color3.fromRGB(220, 220, 225), Text = Color3.fromRGB(20, 20, 25),
+		SecondaryText = Color3.fromRGB(100, 100, 110), Accent = Color3.fromRGB(30, 30, 35),
+		Button = Color3.fromRGB(235, 235, 240), ButtonHover = Color3.fromRGB(225, 225, 232),
+		Toggle = Color3.fromRGB(210, 210, 215), OnAccentText = Color3.fromRGB(255, 255, 255),
 	},
 	Purple = {
 		Accent = Color3.fromRGB(170, 110, 255), AccentHover = Color3.fromRGB(150, 90, 235),
@@ -137,8 +127,6 @@ local function createStroke(parent: Instance, color: Color3, thickness: number?)
 	local s = Instance.new("UIStroke")
 	s.Color = color
 	s.Thickness = thickness or 1
-	-- Sem isto, em TextButton/TextBox o contorno é aplicado no TEXTO, não na borda.
-	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	s.Parent = parent
 	return s
 end
@@ -148,7 +136,6 @@ local function createLabel(parent: Instance, props)
 	lbl.BackgroundTransparency = 1
 	lbl.Font = props.Font or Enum.Font.Gotham
 	lbl.TextSize = props.TextSize or 12
-	lbl.LineHeight = props.TextWrapped and 1.3 or 1
 	lbl.TextColor3 = props.TextColor3 or Color3.fromRGB(255, 255, 255)
 	lbl.TextXAlignment = props.TextXAlignment or Enum.TextXAlignment.Left
 	lbl.TextWrapped = props.TextWrapped
@@ -208,6 +195,12 @@ function MainUIEngine:CreateHub()
 	local OriginalTheme = table.clone(Config.Theme) -- kept for UI:ResetTheme()
 	local Animation = table.clone(Config.Animation)
 	local MenuKey: Enum.KeyCode = Config.MenuKey
+
+	function UI:SetMenuKey(key: Enum.KeyCode)
+		if typeof(key) == "EnumItem" and key.EnumType == Enum.KeyCode then
+			MenuKey = key
+		end
+	end
 
 	local Connections: { RBXScriptConnection } = {}
 	local Destroyed = false
@@ -292,6 +285,17 @@ function MainUIEngine:CreateHub()
 		return t
 	end
 
+	local function addHover(instance: GuiObject, normalProps, hoverProps, duration: number?)
+		track(instance.MouseEnter:Connect(function()
+			if Destroyed then return end
+			tween(instance, hoverProps, duration or Animation.Fast)
+		end))
+		track(instance.MouseLeave:Connect(function()
+			if Destroyed then return end
+			tween(instance, normalProps, duration or Animation.Fast)
+		end))
+	end
+
 	--=========================================================
 	-- THEME SYSTEM
 	--=========================================================
@@ -306,87 +310,6 @@ function MainUIEngine:CreateHub()
 	local ThemeRefreshers: { () -> () } = {}
 	local function registerRefresher(fn: () -> ())
 		table.insert(ThemeRefreshers, fn)
-	end
-
-	--=========================================================
-	-- INTERACTION STATES (hover, pressed, focus, disabled)
-	--=========================================================
-	-- `getBase` devolve a cor atual de repouso, então tema e seleção são respeitados.
-	-- `visual` é o que muda de aparência; `trigger` é quem recebe o input.
-	local function interactive(trigger: GuiButton, visual: GuiObject?, getBase: () -> Color3)
-		local target = (visual or trigger) :: GuiObject
-		local hovering, pressing = false, false
-		trigger.AutoButtonColor = false
-
-		local ring = Instance.new("UIStroke")
-		ring.Name = "FocusRing"
-		ring.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-		ring.Thickness = 2
-		ring.Color = Theme.Accent
-		ring.Enabled = false
-		ring.Parent = trigger
-
-		local function refresh()
-			local amount = 0
-			if not trigger:GetAttribute("Disabled") then
-				amount = pressing and 0.14 or (hovering and 0.07 or 0)
-			end
-			tween(target, { BackgroundColor3 = getBase():Lerp(Theme.Text, amount) }, Animation.Fast)
-		end
-		local function isPointer(input: InputObject): boolean
-			return input.UserInputType == Enum.UserInputType.MouseButton1
-				or input.UserInputType == Enum.UserInputType.Touch
-		end
-
-		track(trigger.MouseEnter:Connect(function() hovering = true; refresh() end))
-		track(trigger.MouseLeave:Connect(function() hovering, pressing = false, false; refresh() end))
-		track(trigger.InputBegan:Connect(function(input)
-			if isPointer(input) then pressing = true; refresh() end
-		end))
-		track(trigger.InputEnded:Connect(function(input)
-			if isPointer(input) then pressing = false; refresh() end
-		end))
-		track(trigger.SelectionGained:Connect(function()
-			ring.Color = Theme.Accent
-			ring.Enabled = true
-		end))
-		track(trigger.SelectionLost:Connect(function() ring.Enabled = false end))
-	end
-
-	-- Ícones desenhados com barras: mesma espessura, nítidos em qualquer escala.
-	local function createIcon(parent: GuiObject, kind: string, colorKey: string)
-		local holder = Instance.new("Frame")
-		holder.Name = "Icon"
-		holder.Size = UDim2.new(0, 16, 0, 16)
-		holder.AnchorPoint = Vector2.new(0.5, 0.5)
-		holder.Position = UDim2.new(0.5, 0, 0.5, 0)
-		holder.BackgroundTransparency = 1
-		holder.Parent = parent
-
-		local function bar(x: number, y: number, length: number, rotation: number)
-			local b = Instance.new("Frame")
-			b.Size = UDim2.new(0, length, 0, 2)
-			b.AnchorPoint = Vector2.new(0.5, 0.5)
-			b.Position = UDim2.new(0, x, 0, y)
-			b.Rotation = rotation
-			b.BorderSizePixel = 0
-			b.Parent = holder
-			registerTheme(b, "BackgroundColor3", colorKey)
-			return b
-		end
-
-		if kind == "close" then
-			bar(8, 8, 14, 45); bar(8, 8, 14, -45)
-		elseif kind == "minimize" then
-			bar(8, 8, 12, 0)
-		else -- chevron
-			local left, right = bar(5, 8, 8, 45), bar(11, 8, 8, -45)
-			return holder, function(open: boolean)
-				left.Rotation = open and -45 or 45
-				right.Rotation = open and 45 or -45
-			end
-		end
-		return holder, nil
 	end
 
 	--=========================================================
@@ -594,7 +517,7 @@ function MainUIEngine:CreateHub()
 
 	local MainFrame = Instance.new("CanvasGroup")
 	MainFrame.Name = "MainFrame"
-	MainFrame.Size = UDim2.new(0.4, 0, 0.6, 0)
+	MainFrame.Size = UDim2.new(0.34, 0, 0.44, 0)
 	MainFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
 	MainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
 	MainFrame.BackgroundColor3 = Theme.Background
@@ -607,8 +530,8 @@ function MainUIEngine:CreateHub()
 	registerTheme(MainStroke, "Color", "Border")
 
 	local SizeConstraint = Instance.new("UISizeConstraint")
-	SizeConstraint.MinSize = Vector2.new(440, 320)
-	SizeConstraint.MaxSize = Vector2.new(680, 480)
+	SizeConstraint.MinSize = Vector2.new(380, 280)
+	SizeConstraint.MaxSize = Vector2.new(620, 420)
 	SizeConstraint.Parent = MainFrame
 
 	local CustomBackground = Instance.new("ImageLabel")
@@ -621,7 +544,7 @@ function MainUIEngine:CreateHub()
 
 	local TopBar = Instance.new("Frame")
 	TopBar.Name = "TopBar"
-	TopBar.Size = UDim2.new(1, 0, 0, 48)
+	TopBar.Size = UDim2.new(1, 0, 0, 38)
 	TopBar.BackgroundColor3 = Theme.TopBar
 	TopBar.BorderSizePixel = 0
 	TopBar.Parent = MainFrame
@@ -657,39 +580,55 @@ function MainUIEngine:CreateHub()
 
 	local TitleLabel = createLabel(TopBar, {
 		Text = Config.Menuname.Title,
-		Size = UDim2.new(1, -120, 1, 0),
-		Position = UDim2.new(0, 16, 0, 0),
+		Size = UDim2.new(1, -90, 1, 0),
+		Position = UDim2.new(0, 14, 0, 0),
 		Font = Enum.Font.GothamBold,
-		TextSize = 16,
+		TextSize = 15,
 		TextColor3 = Theme.Text,
 	})
 	registerTheme(TitleLabel, "TextColor3", "Text")
 
-	local function createWindowButton(name: string, kind: string, offset: number,
-		iconKey: string, hoverKey: string): TextButton
-		local btn = Instance.new("TextButton")
-		btn.Name = name
-		btn.Size = UDim2.new(0, 44, 0, 44)
-		btn.Position = UDim2.new(1, offset, 0.5, 0)
-		btn.AnchorPoint = Vector2.new(1, 0.5)
-		btn.BackgroundTransparency = 1
-		btn.Text = ""
-		btn.Parent = TopBar
-		createCorner(btn, 8)
-		registerTheme(btn, "BackgroundColor3", hoverKey)
-		createIcon(btn, kind, iconKey)
-		interactive(btn, nil, function() return Theme[hoverKey] end)
-		track(btn.MouseEnter:Connect(function() tween(btn, { BackgroundTransparency = 0 }, Animation.Fast) end))
-		track(btn.MouseLeave:Connect(function() tween(btn, { BackgroundTransparency = 1 }, Animation.Fast) end))
-		return btn
-	end
+	local MinButton = Instance.new("TextButton")
+	MinButton.Name = "MinButton"
+	MinButton.Size = UDim2.new(0, 24, 0, 24)
+	MinButton.Position = UDim2.new(1, -40, 0.5, 0)
+	MinButton.AnchorPoint = Vector2.new(1, 0.5)
+	MinButton.BackgroundColor3 = Theme.Button
+	MinButton.Text = "−"
+	MinButton.TextSize = 16
+	MinButton.TextColor3 = Theme.SecondaryText
+	MinButton.Font = Enum.Font.GothamBold
+	MinButton.AutoButtonColor = false
+	MinButton.Parent = TopBar
+	createCorner(MinButton, 6)
+	registerTheme(MinButton, "BackgroundColor3", "Button")
+	registerTheme(MinButton, "TextColor3", "SecondaryText")
+	addHover(MinButton, { BackgroundTransparency = 0 }, { BackgroundTransparency = 0.3 })
 
-	local MinButton = createWindowButton("MinButton", "minimize", -52, "SecondaryText", "Button")
-	local CloseButton = createWindowButton("CloseButton", "close", -4, "DangerText", "Danger")
+	local CloseButton = Instance.new("TextButton")
+	CloseButton.Name = "CloseButton"
+	CloseButton.Size = UDim2.new(0, 24, 0, 24)
+	CloseButton.Position = UDim2.new(1, -10, 0.5, 0)
+	CloseButton.AnchorPoint = Vector2.new(1, 0.5)
+	CloseButton.BackgroundColor3 = Theme.Danger
+	CloseButton.Text = "X"
+	CloseButton.TextSize = 12
+	CloseButton.TextColor3 = Theme.DangerText
+	CloseButton.Font = Enum.Font.GothamBold
+	CloseButton.AutoButtonColor = false
+	CloseButton.Parent = TopBar
+	createCorner(CloseButton, 6)
+	registerTheme(CloseButton, "BackgroundColor3", "Danger")
+	registerTheme(CloseButton, "TextColor3", "DangerText")
+	-- BackgroundTransparency is only valid in the range [0, 1]; the previous value
+	-- (-0.15) was invalid, and Roblox silently clamps/ignores it,
+	-- leaving the hover with no actual visual effect. We use the same range as
+	-- MinButton (0 -> 0.3) to maintain a consistent look.
+	addHover(CloseButton, { BackgroundTransparency = 0 }, { BackgroundTransparency = 0.3 })
 
 	local FloatingOpenBtn = Instance.new("TextButton")
 	FloatingOpenBtn.Name = "FloatingOpenBtn"
-	FloatingOpenBtn.Size = UDim2.new(0, 144, 0, 48)
+	FloatingOpenBtn.Size = UDim2.new(0, 140, 0, 40)
 	FloatingOpenBtn.Position = UDim2.new(1, -20, 1, -20)
 	FloatingOpenBtn.AnchorPoint = Vector2.new(1, 1)
 	FloatingOpenBtn.BackgroundColor3 = Theme.Floating
@@ -697,16 +636,16 @@ function MainUIEngine:CreateHub()
 	FloatingOpenBtn.AutoButtonColor = false
 	FloatingOpenBtn.Text = ""
 	FloatingOpenBtn.Parent = ScreenGui
-	createCorner(FloatingOpenBtn, 24)
+	createCorner(FloatingOpenBtn, 20)
 	registerTheme(FloatingOpenBtn, "BackgroundColor3", "Floating")
 	local FloatingStroke = createStroke(FloatingOpenBtn, Theme.Accent, 1.2)
 	registerTheme(FloatingStroke, "Color", "Accent")
-	interactive(FloatingOpenBtn, nil, function() return Theme.Floating end)
+	addHover(FloatingOpenBtn, { BackgroundTransparency = 0 }, { BackgroundTransparency = 0.25 })
 
 	local FloatTitle = createLabel(FloatingOpenBtn, {
 		Text = Config.Menuname.Sub,
 		Size = UDim2.new(1, 0, 1, 0),
-		TextSize = 14,
+		TextSize = 13,
 		Font = Enum.Font.GothamBold,
 		TextColor3 = Theme.Text,
 		TextXAlignment = Enum.TextXAlignment.Center,
@@ -769,14 +708,14 @@ function MainUIEngine:CreateHub()
 
 	local ContentArea = Instance.new("Frame")
 	ContentArea.Name = "ContentArea"
-	ContentArea.Size = UDim2.new(1, 0, 1, -48)
-	ContentArea.Position = UDim2.new(0, 0, 0, 48)
+	ContentArea.Size = UDim2.new(1, 0, 1, -38)
+	ContentArea.Position = UDim2.new(0, 0, 0, 38)
 	ContentArea.BackgroundTransparency = 1
 	ContentArea.Parent = MainFrame
 
 	local Sidebar = Instance.new("Frame")
 	Sidebar.Name = "Sidebar"
-	Sidebar.Size = UDim2.new(0, 144, 1, 0)
+	Sidebar.Size = UDim2.new(0, 126, 1, 0)
 	Sidebar.BackgroundColor3 = Theme.Sidebar
 	Sidebar.BorderSizePixel = 0
 	Sidebar.ClipsDescendants = true
@@ -808,7 +747,7 @@ function MainUIEngine:CreateHub()
 	local TabLayout = Instance.new("UIListLayout")
 	TabLayout.SortOrder = Enum.SortOrder.LayoutOrder
 	TabLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-	TabLayout.Padding = UDim.new(0, 4)
+	TabLayout.Padding = UDim.new(0, 6)
 	TabLayout.Parent = TabButtonsScroll
 
 	local TabPadding = Instance.new("UIPadding")
@@ -820,25 +759,25 @@ function MainUIEngine:CreateHub()
 
 	local PageContainer = Instance.new("Frame")
 	PageContainer.Name = "PageContainer"
-	PageContainer.Size = UDim2.new(1, -144, 1, 0)
-	PageContainer.Position = UDim2.new(0, 144, 0, 0)
+	PageContainer.Size = UDim2.new(1, -126, 1, 0)
+	PageContainer.Position = UDim2.new(0, 126, 0, 0)
 	PageContainer.BackgroundTransparency = 1
 	PageContainer.Parent = ContentArea
 
 	local PageHeader = createLabel(PageContainer, {
-		Text = "Home",
-		Size = UDim2.new(1, -32, 0, 24),
-		Position = UDim2.new(0, 16, 0, 12),
+		Text = "HOME",
+		Size = UDim2.new(1, -20, 0, 26),
+		Position = UDim2.new(0, 14, 0, 8),
 		Font = Enum.Font.GothamBold,
-		TextSize = 20,
+		TextSize = 14,
 		TextColor3 = Theme.Text,
 	})
 	registerTheme(PageHeader, "TextColor3", "Text")
 
 	local Pages = Instance.new("Frame")
 	Pages.Name = "Pages"
-	Pages.Size = UDim2.new(1, 0, 1, -48)
-	Pages.Position = UDim2.new(0, 0, 0, 48)
+	Pages.Size = UDim2.new(1, 0, 1, -38)
+	Pages.Position = UDim2.new(0, 0, 0, 38)
 	Pages.BackgroundTransparency = 1
 	Pages.Parent = PageContainer
 
@@ -853,13 +792,13 @@ function MainUIEngine:CreateHub()
 	TooltipLabel.Size = UDim2.new(0, 0, 0, 0)
 	TooltipLabel.BackgroundColor3 = Theme.TopBar
 	TooltipLabel.Font = Enum.Font.Gotham
-	TooltipLabel.TextSize = 12
+	TooltipLabel.TextSize = 11
 	TooltipLabel.TextColor3 = Theme.Text
 	TooltipLabel.Text = ""
 	TooltipLabel.Visible = false
 	TooltipLabel.ZIndex = 500
 	TooltipLabel.Parent = ScreenGui
-	createCorner(TooltipLabel, 8)
+	createCorner(TooltipLabel, 5)
 	local TooltipStroke = createStroke(TooltipLabel, Theme.Border, 1)
 	registerTheme(TooltipLabel, "BackgroundColor3", "TopBar")
 	registerTheme(TooltipLabel, "TextColor3", "Text")
@@ -886,7 +825,7 @@ function MainUIEngine:CreateHub()
 			-- Intelligent positioning: flips to the left/above whenever the
 			-- tooltip would otherwise spill past the viewport edge.
 			local vp = ScreenGui.AbsoluteSize
-			local estWidth = math.max(24, TooltipLabel.AbsoluteSize.X)
+			local estWidth = math.max(24, #TooltipLabel.Text * 6 + 16)
 			local posX = x + 14
 			local posY = y + 14
 			if posX + estWidth > vp.X then posX = x - estWidth - 10 end
@@ -946,7 +885,7 @@ function MainUIEngine:CreateHub()
 	-- TextButton so a click on it (outside the panel) closes the palette
 	PaletteOverlay.Name = "CommandPaletteOverlay"
 	PaletteOverlay.Size = UDim2.new(1, 0, 1, 0)
-	PaletteOverlay.BackgroundColor3 = Color3.fromRGB(12, 14, 20)
+	PaletteOverlay.BackgroundColor3 = Color3.new(0, 0, 0)
 	PaletteOverlay.BackgroundTransparency = 1
 	PaletteOverlay.Text = ""
 	PaletteOverlay.AutoButtonColor = false
@@ -954,14 +893,11 @@ function MainUIEngine:CreateHub()
 	PaletteOverlay.ZIndex = 600
 	PaletteOverlay.Parent = ScreenGui
 
-	local PalettePanel = Instance.new("TextButton") -- absorve cliques dentro do painel
-	PalettePanel.Text = ""
-	PalettePanel.AutoButtonColor = false
-	PalettePanel.Selectable = false
+	local PalettePanel = Instance.new("Frame")
 	PalettePanel.Name = "CommandPalettePanel"
 	PalettePanel.AnchorPoint = Vector2.new(0.5, 0)
 	PalettePanel.Position = UDim2.new(0.5, 0, 0.12, 0)
-	PalettePanel.Size = UDim2.new(0, 420, 0, 76)
+	PalettePanel.Size = UDim2.new(0, 420, 0, 46)
 	PalettePanel.BackgroundColor3 = Theme.TopBar
 	PalettePanel.ClipsDescendants = true
 	PalettePanel.ZIndex = 601
@@ -972,19 +908,13 @@ function MainUIEngine:CreateHub()
 	registerTheme(PaletteStroke, "Color", "BorderActive")
 
 	local PaletteInput = Instance.new("TextBox")
-	PaletteInput.Size = UDim2.new(1, -32, 0, 40)
-	PaletteInput.Position = UDim2.new(0, 16, 0, 30)
+	PaletteInput.Size = UDim2.new(1, -24, 0, 40)
+	PaletteInput.Position = UDim2.new(0, 12, 0, 0)
 	PaletteInput.BackgroundTransparency = 1
 	PaletteInput.Font = Enum.Font.Gotham
 	PaletteInput.TextSize = 14
 	PaletteInput.TextColor3 = Theme.Text
 	PaletteInput.PlaceholderText = "Type a command..."
-	local PaletteTitle = createLabel(PalettePanel, {
-		Text = "Commands", TextSize = 12, Font = Enum.Font.GothamMedium,
-		Size = UDim2.new(1, -32, 0, 16), Position = UDim2.new(0, 16, 0, 12),
-	})
-	PaletteTitle.ZIndex = 602
-	registerTheme(PaletteTitle, "TextColor3", "SecondaryText")
 	PaletteInput.PlaceholderColor3 = Theme.SecondaryText
 	PaletteInput.Text = ""
 	PaletteInput.ClearTextOnFocus = false
@@ -995,7 +925,7 @@ function MainUIEngine:CreateHub()
 
 	local PaletteResults = Instance.new("ScrollingFrame")
 	PaletteResults.Size = UDim2.new(1, -16, 0, 0)
-	PaletteResults.Position = UDim2.new(0, 8, 0, 76)
+	PaletteResults.Position = UDim2.new(0, 8, 0, 44)
 	PaletteResults.BackgroundTransparency = 1
 	PaletteResults.BorderSizePixel = 0
 	PaletteResults.ScrollBarThickness = 2
@@ -1008,13 +938,13 @@ function MainUIEngine:CreateHub()
 
 	local PaletteResultsLayout = Instance.new("UIListLayout")
 	PaletteResultsLayout.SortOrder = Enum.SortOrder.LayoutOrder
-	PaletteResultsLayout.Padding = UDim.new(0, 4)
+	PaletteResultsLayout.Padding = UDim.new(0, 2)
 	PaletteResultsLayout.Parent = PaletteResults
 
 	local PaletteEmptyLabel = createLabel(PalettePanel, {
-		Text = "No commands found. Try another word.",
+		Text = "No results",
 		Size = UDim2.new(1, -24, 0, 20),
-		Position = UDim2.new(0, 12, 0, 84),
+		Position = UDim2.new(0, 12, 0, 50),
 		TextColor3 = Theme.SecondaryText,
 		TextXAlignment = Enum.TextXAlignment.Center,
 		TextSize = 12,
@@ -1031,7 +961,7 @@ function MainUIEngine:CreateHub()
 	local function createDialogBase(zBase: number)
 		local Overlay = Instance.new("TextButton")
 		Overlay.Size = UDim2.new(1, 0, 1, 0)
-		Overlay.BackgroundColor3 = Color3.fromRGB(12, 14, 20)
+		Overlay.BackgroundColor3 = Color3.new(0, 0, 0)
 		Overlay.BackgroundTransparency = 1
 		Overlay.Text = ""
 		Overlay.AutoButtonColor = false
@@ -1040,13 +970,10 @@ function MainUIEngine:CreateHub()
 		-- The overlay blocks input to everything behind it (Modal = true also
 		-- helps for gamepad/selection focus); a click on it counts as "cancel".
 
-		local Panel = Instance.new("TextButton") -- clicar no painel não fecha o diálogo
-		Panel.Text = ""
-		Panel.AutoButtonColor = false
-		Panel.Selectable = false
+		local Panel = Instance.new("Frame")
 		Panel.AnchorPoint = Vector2.new(0.5, 0.5)
 		Panel.Position = UDim2.new(0.5, 0, 0.5, 0)
-		Panel.Size = UDim2.new(0, math.min(360, ScreenGui.AbsoluteSize.X - 32), 0, 0)
+		Panel.Size = UDim2.new(0, 320, 0, 0)
 		Panel.AutomaticSize = Enum.AutomaticSize.Y
 		Panel.BackgroundColor3 = Theme.Card
 		Panel.ZIndex = zBase + 1
@@ -1065,7 +992,7 @@ function MainUIEngine:CreateHub()
 
 		local Layout = Instance.new("UIListLayout")
 		Layout.SortOrder = Enum.SortOrder.LayoutOrder
-		Layout.Padding = UDim.new(0, 12)
+		Layout.Padding = UDim.new(0, 10)
 		Layout.Parent = Panel
 
 		return Overlay, Panel
@@ -1100,20 +1027,20 @@ function MainUIEngine:CreateHub()
 			local TitleLbl = createLabel(Panel, {
 				Text = opts.Title, Size = UDim2.new(1, 0, 0, 18),
 				AutomaticSize = Enum.AutomaticSize.Y,
-				Font = Enum.Font.GothamBold,TextSize=16,TextColor3=Theme.Text, TextWrapped = true,})
+				Font = Enum.Font.GothamBold,TextSize=15,TextColor3=Theme.Text, TextWrapped = true,})
 			registerTheme(TitleLbl, "TextColor3", "Text")
 		end
 		if opts.Content and opts.Content ~= "" then
 			local ContentLbl = createLabel(Panel, {
 				Text = opts.Content, Size = UDim2.new(1, 0, 0, 14),
 				AutomaticSize = Enum.AutomaticSize.Y,
-				TextSize = 14, TextColor3 = Theme.SecondaryText, TextWrapped = true,
+				TextSize = 12, TextColor3 = Theme.SecondaryText, TextWrapped = true,
 			})
 			registerTheme(ContentLbl, "TextColor3", "SecondaryText")
 		end
 
 		local ButtonRow = Instance.new("Frame")
-		ButtonRow.Size = UDim2.new(1, 0, 0, 44)
+		ButtonRow.Size = UDim2.new(1, 0, 0, 30)
 		ButtonRow.BackgroundTransparency = 1
 		ButtonRow.Parent = Panel
 		local RowLayout = Instance.new("UIListLayout")
@@ -1126,27 +1053,18 @@ function MainUIEngine:CreateHub()
 			{ Text = "OK", Callback = function() end },
 		}
 
-		-- Hierarquia: o último botão não destrutivo é o primário; os demais, contorno.
-		local primaryIndex = 0
-		for i, def in ipairs(buttons) do
-			if not def.Danger then primaryIndex = i end
-		end
-		local count = math.max(1, #buttons)
-		for i, def in ipairs(buttons) do
+		for _, def in ipairs(buttons) do
 			local Btn = Instance.new("TextButton")
-			Btn.Size = UDim2.new(1 / count, -math.ceil(8 * (count - 1) / count), 1, 0)
+			Btn.Size = UDim2.new(0, 84, 1, 0)
+			Btn.AutoButtonColor = false
 			Btn.Font = Enum.Font.GothamBold
-			Btn.TextSize = 14
-			Btn.TextTruncate = Enum.TextTruncate.AtEnd
+			Btn.TextSize = 12
 			Btn.Text = tostring(def.Text or "OK")
-			local bgKey = def.Danger and "Danger" or (i == primaryIndex and "Accent" or "Card")
-			local fgKey = def.Danger and "DangerText" or (i == primaryIndex and "OnAccentText" or "Text")
-			Btn.BackgroundColor3 = Theme[bgKey]
-			Btn.TextColor3 = Theme[fgKey]
+			Btn.BackgroundColor3 = def.Danger and Theme.Danger or Theme.Button
+			Btn.TextColor3 = def.Danger and Theme.DangerText or Theme.Text
 			Btn.Parent = ButtonRow
-			createCorner(Btn, 8)
-			if bgKey == "Card" then createStroke(Btn, Theme.BorderActive, 1) end
-			interactive(Btn, nil, function() return Theme[bgKey] end)
+			createCorner(Btn, 6)
+			addHover(Btn, { BackgroundTransparency = 0 }, { BackgroundTransparency = 0.2 })
 			table.insert(dialogConns, Btn.MouseButton1Click:Connect(function()
 				if def.Callback then pcall(def.Callback) end
 				closeDialog()
@@ -1185,132 +1103,139 @@ function MainUIEngine:CreateHub()
 	local NOTIF_TYPE_KEY = { Info = "Info", 
 		Success = "Success", Warning = "Warning", Error = "DangerText" }
 
-	local NOTIF_GLYPH = { Info = "i", Success = "✓", Warning = "!", Error = "×" }
-
 	local function spawnNotification(opts: { [string]: any })
 		if Destroyed then return end
 		activeNotificationCount += 1
 
 		local kind = tostring(opts.Type or "Info")
-		if not NOTIF_TYPE_KEY[kind] then kind = "Info" end
-		local accentKey = NOTIF_TYPE_KEY[kind]
+		local accentKey = NOTIF_TYPE_KEY[kind] or "Info"
 
-		local Card = Instance.new("CanvasGroup")
+		local Card = Instance.new("Frame")
 		Card.Size = UDim2.new(1, 0, 0, 0)
 		Card.AutomaticSize = Enum.AutomaticSize.Y
-		Card.GroupTransparency = 1
-		Card.LayoutOrder = math.floor(os.clock() * 1000) -- mais nova embaixo
+		Card.BackgroundColor3 = Theme.Card
+		Card.ClipsDescendants = true
+		Card.LayoutOrder = -os.clock() * 1000 -- newest at the bottom, closest to the screen edge
 		Card.Parent = NotificationHolder
 		createCorner(Card, 8)
 		local Stroke = createStroke(Card, Theme.Border, 1)
 		registerTheme(Card, "BackgroundColor3", "Card")
 		registerTheme(Stroke, "Color", "Border")
 
-		local Body = Instance.new("Frame")
-		Body.Size = UDim2.new(1, 0, 0, 0)
-		Body.AutomaticSize = Enum.AutomaticSize.Y
-		Body.BackgroundTransparency = 1
-		Body.Parent = Card
+		local AccentBar = Instance.new("Frame")
+		AccentBar.Size = UDim2.new(0, 3, 1, 0)
+		AccentBar.BackgroundColor3 = (Theme :: any)[accentKey] or Theme.Accent
+		AccentBar.BorderSizePixel = 0
+		AccentBar.Parent = Card
+		registerTheme(AccentBar, "BackgroundColor3", accentKey)
 
 		local Padding = Instance.new("UIPadding")
-		Padding.PaddingTop = UDim.new(0, 12)
-		Padding.PaddingBottom = UDim.new(0, 16)
-		Padding.PaddingLeft = UDim.new(0, 40)
-		Padding.PaddingRight = UDim.new(0, 44)
-		Padding.Parent = Body
+		Padding.PaddingTop = UDim.new(0, 10)
+		Padding.PaddingBottom = UDim.new(0, 10)
+		Padding.PaddingLeft = UDim.new(0, 14)
+		Padding.PaddingRight = UDim.new(0, 26)
+		Padding.Parent = Card
 
-		local Layout = Instance.new("UIListLayout")
-		Layout.SortOrder = Enum.SortOrder.LayoutOrder
-		Layout.Padding = UDim.new(0, 4)
-		Layout.Parent = Body
-
-		-- Símbolo + cor: o tipo não depende só da cor.
-		local Glyph = createLabel(Card, {
-			Text = NOTIF_GLYPH[kind], Font = Enum.Font.GothamBold, TextSize = 16,
-			Size = UDim2.new(0, 16, 0, 16), Position = UDim2.new(0, 16, 0, 12),
-			TextXAlignment = Enum.TextXAlignment.Center,
-		})
-		registerTheme(Glyph, "TextColor3", accentKey)
-
-		local TitleLbl = createLabel(Body, {
-			Text = tostring(opts.Title or ""), Size = UDim2.new(1, 0, 0, 16),
+		local TitleLbl = createLabel(Card, {
+			Text = tostring(opts.Title or ""), Size = UDim2.new(1, 0, 0, 15),
 			AutomaticSize = Enum.AutomaticSize.Y,
-			Font = Enum.Font.GothamBold, TextSize = 14, TextWrapped = true,
+			Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = Theme.Text, TextWrapped = true,
 		})
-		TitleLbl.LayoutOrder = 1
 		registerTheme(TitleLbl, "TextColor3", "Text")
 
+		local ContentLbl
 		if opts.Content and opts.Content ~= "" then
-			local ContentLbl = createLabel(Body, {
-				Text = tostring(opts.Content), Size = UDim2.new(1, 0, 0, 16),
-				AutomaticSize = Enum.AutomaticSize.Y, TextSize = 12, TextWrapped = true,
+			ContentLbl = createLabel(Card, {
+				Text = tostring(opts.Content), Size = UDim2.new(1, 0, 0, 13),
+				Position = UDim2.new(0, 0, 0, 18),
+				AutomaticSize = Enum.AutomaticSize.Y,
+				TextSize = 11, TextColor3 = Theme.SecondaryText, TextWrapped = true,
 			})
-			ContentLbl.LayoutOrder = 2
 			registerTheme(ContentLbl, "TextColor3", "SecondaryText")
 		end
 
-		if typeof(opts.Action) == "table" then
+		local CloseBtn = Instance.new("TextButton")
+		CloseBtn.Size = UDim2.new(0, 18, 0, 18)
+		CloseBtn.Position = UDim2.new(1, -6, 0, 6)
+		CloseBtn.AnchorPoint = Vector2.new(1, 0)
+		CloseBtn.BackgroundTransparency = 1
+		CloseBtn.Text = "x"
+		CloseBtn.TextSize = 12
+		CloseBtn.Font = Enum.Font.GothamBold
+		CloseBtn.TextColor3 = Theme.SecondaryText
+		CloseBtn.AutoButtonColor = false
+		CloseBtn.Parent = Card
+		registerTheme(CloseBtn, "TextColor3", "SecondaryText")
+
+		if opts.Action and typeof(opts.Action) == "table" then
 			local ActionBtn = Instance.new("TextButton")
-			ActionBtn.LayoutOrder = 3
-			ActionBtn.Size = UDim2.new(0, 96, 0, 44)
+			ActionBtn.Size = UDim2.new(0, 70, 0, 20)
+			ActionBtn.Position = UDim2.new(0, 0, 0, 30)
+			ActionBtn.BackgroundColor3 = Theme.Button
 			ActionBtn.Text = tostring(opts.Action.Text or "Open")
-			ActionBtn.TextSize = 12
+			ActionBtn.TextSize = 11
 			ActionBtn.Font = Enum.Font.GothamBold
-			ActionBtn.Parent = Body
-			createCorner(ActionBtn, 8)
-			registerTheme(ActionBtn, "BackgroundColor3", "Button")
-			registerTheme(ActionBtn, "TextColor3", "Text")
-			interactive(ActionBtn, nil, function() return Theme.Button end)
+			ActionBtn.TextColor3 = Theme.Text
+			ActionBtn.AutoButtonColor = false
+			ActionBtn.Parent = Card
+			createCorner(ActionBtn, 5)
+			addHover(ActionBtn, { BackgroundTransparency = 0 }, { BackgroundTransparency = 0.25 })
 			track(ActionBtn.MouseButton1Click:Connect(function()
 				if opts.Action.Callback then pcall(opts.Action.Callback) end
 			end))
 		end
 
-		local CloseBtn = Instance.new("TextButton")
-		CloseBtn.Size = UDim2.new(0, 44, 0, 44)
-		CloseBtn.Position = UDim2.new(1, 0, 0, 0)
-		CloseBtn.AnchorPoint = Vector2.new(1, 0)
-		CloseBtn.BackgroundTransparency = 1
-		CloseBtn.Text = ""
-		CloseBtn.Parent = Card
-		createIcon(CloseBtn, "close", "SecondaryText")
-
 		local DurationBar = Instance.new("Frame")
 		DurationBar.Size = UDim2.new(1, 0, 0, 2)
 		DurationBar.Position = UDim2.new(0, 0, 1, -2)
+		DurationBar.BackgroundColor3 = (Theme :: any)[accentKey] or Theme.Accent
 		DurationBar.BorderSizePixel = 0
 		DurationBar.Parent = Card
 		registerTheme(DurationBar, "BackgroundColor3", accentKey)
 
-		local duration = math.max(0.1, tonumber(opts.Duration) or 4)
+		local duration = tonumber(opts.Duration) or 4
+		local removed = false
 		local remaining = duration
-		local removed, paused = false, false
-		local heartbeat: RBXScriptConnection? = nil
+		local lastTick = os.clock()
+		local paused = false
 
 		local function finishRemoval()
 			if removed then return end
 			removed = true
-			if heartbeat then heartbeat:Disconnect() end
 			activeNotificationCount = math.max(0, activeNotificationCount - 1)
-			tween(Card, { GroupTransparency = 1 }, Animation.Fast)
+			local t = tween(Card, { BackgroundTransparency = 1 }, Animation.Fast)
+			for _, child in ipairs(Card:GetChildren()) do
+				if child:IsA("GuiObject") then
+					tween(child, { TextTransparency = 1,
+						BackgroundTransparency = 1 }, Animation.Fast)
+				end
+			end
 			task.delay(Animation.Fast, function()
-				pcall(function() Card:Destroy() end)
+				pcall(function() if Card then Card:Destroy() end end)
 				tryDequeueNotification()
 			end)
 		end
 
-		tween(Card, { GroupTransparency = 0 }, Animation.Normal)
+		Card.BackgroundTransparency = 1
+		Card.Position = UDim2.new(0, 30, 0, 0)
+		tween(Card, { BackgroundTransparency = 0 }, Animation.Normal)
+		tween(Card, { Position = UDim2.new(0, 0, 0, 0) }, Animation.Normal)
 
 		track(CloseBtn.MouseButton1Click:Connect(finishRemoval))
 		track(Card.MouseEnter:Connect(function() paused = true end))
-		track(Card.MouseLeave:Connect(function() paused = false end))
+		track(Card.MouseLeave:Connect(function() paused = false; lastTick = os.clock() end))
 
-		heartbeat = track(RunService.Heartbeat:Connect(function(dt)
-			if Destroyed or removed or paused then return end
-			remaining -= dt
-			DurationBar.Size = UDim2.new(math.clamp(remaining / duration, 0, 1), 0, 0, 2)
-			if remaining <= 0 then
-				finishRemoval()
+		track(RunService.Heartbeat:Connect(function()
+			if Destroyed or removed then return end
+			local now = os.clock()
+			local dt = now - lastTick
+			lastTick = now
+			if not paused then
+				remaining -= dt
+				DurationBar.Size = UDim2.new(math.clamp(remaining / duration, 0, 1), 0, 0, 2)
+				if remaining <= 0 then
+					finishRemoval()
+				end
 			end
 		end))
 	end
@@ -1345,9 +1270,6 @@ function MainUIEngine:CreateHub()
 		end
 		table.clear(paletteResultButtons)
 	end
-
-	local openCommandPalette
-	local closeCommandPalette
 
 	local function highlightPaletteSelection()
 		for i, entry in ipairs(paletteResultButtons) do
@@ -1406,34 +1328,20 @@ function MainUIEngine:CreateHub()
 		for i, s in ipairs(scored) do
 			local cmd = CommandRegistry[s.Name]
 			if cmd then
-				local Row = Instance.new("TextButton")
-				Row.Text = ""
-				Row.AutoButtonColor = false
-				Row.ZIndex = 603
-				Row.Size = UDim2.new(1, 0, 0, 44)
+				local Row = Instance.new("Frame")
+				Row.Size = UDim2.new(1, 0, 0, 30)
 				Row.BackgroundColor3 = Theme.Button
 				Row.LayoutOrder = i
 				Row.Parent = PaletteResults
-				createCorner(Row, 8)
-				local index = i
-				Row.MouseEnter:Connect(function()
-					paletteSelectedIndex = index
-					highlightPaletteSelection()
-				end)
-				Row.MouseButton1Click:Connect(function()
-					paletteSelectedIndex = index
-					executePaletteSelection()
-					closeCommandPalette()
-				end)
+				createCorner(Row, 5)
 
 				local Label = createLabel(Row, {
 					Name = "Label",
 					Text = cmd.Category and (cmd.Name .. "   ·   " .. cmd.Category) or cmd.Name,
 					Size = UDim2.new(1, -16, 1, 0),
-					Position = UDim2.new(0, 8, 0, 0),
-					TextSize = 14, TextColor3 = Theme.Text,
+					Position = UDim2.new(0, 10, 0, 0),
+					TextSize = 12, TextColor3 = Theme.Text,
 				})
-				Label.ZIndex = 604
 				Label.Name = "Label"
 
 				table.insert(paletteResultButtons, { Frame = Row, Name = s.Name })
@@ -1449,24 +1357,24 @@ function MainUIEngine:CreateHub()
 	-- Forward-declared because the global INPUT section above (evaluated at
 	-- Hub-creation time, but only ever CALLED later on real key presses)
 	-- needs to reference these before their bodies are assigned here.
+	local openCommandPalette
+	local closeCommandPalette
+
 	openCommandPalette = function()
 		if Destroyed or paletteOpen or not CommandPaletteEnabled then return end
 		paletteOpen = true
 		PaletteOverlay.Visible = true
 		PaletteOverlay.BackgroundTransparency = 1
 		tween(PaletteOverlay, { BackgroundTransparency = 0.4 }, Animation.Normal)
-		local width = math.min(420, ScreenGui.AbsoluteSize.X - 32)
-		PalettePanel.Size = UDim2.new(0, width, 0, 76)
+		PalettePanel.Size = UDim2.new(0, 420, 0, 46)
 		PaletteInput.Text = ""
 		rebuildPaletteResults("")
 		PaletteInput:CaptureFocus()
 
 		local function resizeToResults()
-			local count = #paletteResultButtons
-			-- 4,5 linhas visíveis: o item cortado indica que há rolagem.
-			local listHeight = count == 0 and 36 or math.min(count * 48 - 4, 214)
-			PaletteResults.Size = UDim2.new(1, -16, 0, listHeight)
-			tween(PalettePanel, { Size = UDim2.new(0, width, 0, 76 + listHeight + 8) }, Animation.Fast)
+			local h = 46 + math.min(#paletteResultButtons, 6) * 32 + (#paletteResultButtons > 0 
+				and 8 or 0)
+			tween(PalettePanel, { Size = UDim2.new(0, 420, 0, h) }, Animation.Fast)
 		end
 		resizeToResults()
 
@@ -1495,11 +1403,10 @@ function MainUIEngine:CreateHub()
 	track(PaletteOverlay.MouseButton1Click:Connect(closeCommandPalette))
 
 	track(PaletteInput.FocusLost:Connect(function(enterPressed)
-		-- Sem Enter não fecha: fechar aqui cancelaria o clique/toque num resultado.
 		if enterPressed then
 			executePaletteSelection()
-			closeCommandPalette()
 		end
+		closeCommandPalette()
 	end))
 
 	track(UserInputService.InputBegan:Connect(function(input, gpe)
@@ -1570,21 +1477,16 @@ function MainUIEngine:CreateHub()
 		if Destroyed then return end
 		if not Camera then return end
 		local vp = Camera.ViewportSize
-		local compact = vp.X <= 640 or vp.Y <= 480
-		if compact then
+		if vp.X <= 550 or vp.Y <= 420 then
 			SizeConstraint.MinSize = Vector2.new(300, 240)
-			SizeConstraint.MaxSize = Vector2.new(
-				math.max(300, vp.X - 32), math.max(240, vp.Y - 32))
-			MainFrame.Size = UDim2.new(0.92, 0, 0.84, 0)
+			SizeConstraint.MaxSize = Vector2.new(math.max(
+				300, vp.X * 0.95), math.max(240, vp.Y * 0.9))
+			MainFrame.Size = UDim2.new(0.92, 0, 0.8, 0)
 		else
-			SizeConstraint.MinSize = Vector2.new(440, 320)
-			SizeConstraint.MaxSize = Vector2.new(680, 480)
-			MainFrame.Size = UDim2.new(0.4, 0, 0.6, 0)
+			SizeConstraint.MinSize = Vector2.new(380, 280)
+			SizeConstraint.MaxSize = Vector2.new(620, 420)
+			MainFrame.Size = UDim2.new(0.34, 0, 0.44, 0)
 		end
-		local side = vp.X <= 480 and 104 or 144
-		Sidebar.Size = UDim2.new(0, side, 1, 0)
-		PageContainer.Size = UDim2.new(1, -side, 1, 0)
-		PageContainer.Position = UDim2.new(0, side, 0, 0)
 	end
 
 	local cameraViewportConn: RBXScriptConnection? = nil
@@ -1705,31 +1607,26 @@ function MainUIEngine:CreateHub()
 		return Container
 	end
 
-	local function createTitleSub(container: Instance,
-		title: string?, subtitle: string?, rightPad: number?, topAlign: boolean?): (TextLabel, TextLabel)
-		rightPad = rightPad or 88
-		local hasSub = subtitle ~= nil and subtitle ~= ""
+	local function createTitleSub(container: Instance, 
+		title: string?, subtitle: string?, rightPad: number?): (TextLabel, TextLabel)
+		rightPad = rightPad or 85
 		local TitleLbl = createLabel(container, {
 			Text = title or "",
-			Size = UDim2.new(1, -(rightPad + 16), 0, 18),
-			-- Sem subtítulo, o título fica centrado no cabeçalho de 60px.
-			Position = UDim2.new(0, 16, 0, (hasSub or topAlign) and 12 or 21),
-			Font = Enum.Font.GothamMedium,
-			TextSize = 14,
+			Size = UDim2.new(1, -rightPad, 0, 18),
+			Position = UDim2.new(0, 12, 0, 4),
+			Font = Enum.Font.GothamBold,
+			TextSize = 13,
 			TextColor3 = Theme.Text,
 		})
-		TitleLbl.TextTruncate = Enum.TextTruncate.AtEnd
 		registerTheme(TitleLbl, "TextColor3", "Text")
 
 		local SubLbl = createLabel(container, {
 			Text = subtitle or "",
-			Size = UDim2.new(1, -(rightPad + 16), 0, 16),
-			Position = UDim2.new(0, 16, 0, 30),
-			TextSize = 12,
+			Size = UDim2.new(1, -rightPad, 0, 14),
+			Position = UDim2.new(0, 12, 0, 22),
+			TextSize = 11,
 			TextColor3 = Theme.SecondaryText,
 		})
-		SubLbl.TextTruncate = Enum.TextTruncate.AtEnd
-		SubLbl.Visible = hasSub
 		registerTheme(SubLbl, "TextColor3", "SecondaryText")
 
 		return TitleLbl, SubLbl
@@ -1747,24 +1644,18 @@ function MainUIEngine:CreateHub()
 
 		local Tab = {}
 
-		local TabPage: ScrollingFrame? = nil
-		local function TabContent_isActive(): boolean
-			return TabPage ~= nil and TabPage.Visible
-		end
-
 		local TabButton = Instance.new("TextButton")
 		TabButton.Name = tabName .. "TabBtn"
-		TabButton.Size = UDim2.new(1, 0, 0, 44)
+		TabButton.Size = UDim2.new(1, 0, 0, 36)
 		TabButton.BackgroundColor3 = Theme.Card
-		TabButton.BackgroundTransparency = 1
+		TabButton.BackgroundTransparency = 0.5
 		TabButton.Text = tabName
-		TabButton.TextSize = 14
-		TabButton.Font = Enum.Font.GothamMedium
-		TabButton.TextTruncate = Enum.TextTruncate.AtEnd
+		TabButton.TextSize = 13
+		TabButton.Font = Enum.Font.GothamBold
 		TabButton.TextColor3 = Theme.SecondaryText
 		TabButton.AutoButtonColor = false
 		TabButton.Parent = TabButtonsScroll
-		createCorner(TabButton, 8)
+		createCorner(TabButton, 6)
 		registerTheme(TabButton, "BackgroundColor3", "Card")
 
 		local ActiveIndicator = Instance.new("Frame")
@@ -1777,16 +1668,12 @@ function MainUIEngine:CreateHub()
 		ActiveIndicator.Parent = TabButton
 		registerTheme(ActiveIndicator, "BackgroundColor3", "Accent")
 
-		interactive(TabButton, nil, function() return Theme.Card end)
-		track(TabButton.MouseEnter:Connect(function()
-			if not TabContent_isActive() then tween(TabButton, { BackgroundTransparency = 1 }, Animation.Fast) end
-		end))
-		track(TabButton.MouseLeave:Connect(function()
-			if not TabContent_isActive() then tween(TabButton, { BackgroundTransparency = 1 }, Animation.Fast) end
-		end))
+		addHover(TabButton,
+			{ BackgroundTransparency = 0.5 },
+			{ BackgroundTransparency = 0.25 }
+		)
 
 		local TabContent = Instance.new("ScrollingFrame")
-		TabPage = TabContent
 		TabContent.Name = tabName .. "Page"
 		TabContent.Size = UDim2.new(1, 0, 1, 0)
 		TabContent.BackgroundTransparency = 1
@@ -1806,9 +1693,9 @@ function MainUIEngine:CreateHub()
 
 		local ContentPadding = Instance.new("UIPadding")
 		ContentPadding.PaddingTop = UDim.new(0, 4)
-		ContentPadding.PaddingBottom = UDim.new(0, 16)
-		ContentPadding.PaddingLeft = UDim.new(0, 16)
-		ContentPadding.PaddingRight = UDim.new(0, 16)
+		ContentPadding.PaddingBottom = UDim.new(0, 14)
+		ContentPadding.PaddingLeft = UDim.new(0, 12)
+		ContentPadding.PaddingRight = UDim.new(0, 12)
 		ContentPadding.Parent = TabContent
 
 		local function activateTab()
@@ -1818,14 +1705,14 @@ function MainUIEngine:CreateHub()
 					t.Content.Visible = false
 				end
 				tween(t.Button, { TextColor3 = Theme.SecondaryText,
-					BackgroundTransparency = 1 }, Animation.Fast)
+					BackgroundTransparency = 0.5 }, Animation.Fast)
 				tween(t.Indicator, { BackgroundTransparency = 1 }, Animation.Fast)
 			end
 
 			TabContent.Visible = true
 			tween(TabButton, { TextColor3 = Theme.Text, BackgroundTransparency = 0 }, Animation.Fast)
 			tween(ActiveIndicator, { BackgroundTransparency = 0 }, Animation.Fast)
-			PageHeader.Text = tabName
+			PageHeader.Text = string.upper(tabName)
 		end
 
 		track(TabButton.MouseButton1Click:Connect(activateTab))
@@ -1842,7 +1729,7 @@ function MainUIEngine:CreateHub()
 			TabButton.TextColor3 = Theme.Text
 			TabButton.BackgroundTransparency = 0
 			ActiveIndicator.BackgroundTransparency = 0
-			PageHeader.Text = tabName
+			PageHeader.Text = string.upper(tabName)
 		end
 
 		--=====================================================
@@ -1862,15 +1749,15 @@ function MainUIEngine:CreateHub()
 			registerTheme(Stroke, "Color", "Border")
 
 			local Padding = Instance.new("UIPadding")
-			Padding.PaddingTop = UDim.new(0, 16)
-			Padding.PaddingBottom = UDim.new(0, 16)
-			Padding.PaddingLeft = UDim.new(0, 16)
-			Padding.PaddingRight = UDim.new(0, 16)
+			Padding.PaddingTop = UDim.new(0, 10)
+			Padding.PaddingBottom = UDim.new(0, 10)
+			Padding.PaddingLeft = UDim.new(0, 12)
+			Padding.PaddingRight = UDim.new(0, 12)
 			Padding.Parent = Card
 
 			local Layout = Instance.new("UIListLayout")
 			Layout.SortOrder = Enum.SortOrder.LayoutOrder
-			Layout.Padding = UDim.new(0, 8)
+			Layout.Padding = UDim.new(0, 4)
 			Layout.Parent = Card
 
 			local TitleLbl = createLabel(Card, {
@@ -1878,7 +1765,7 @@ function MainUIEngine:CreateHub()
 				Size = UDim2.new(1, 0, 0, 16),
 				AutomaticSize = Enum.AutomaticSize.Y,
 				Font = Enum.Font.GothamBold,
-				TextSize = 16,
+				TextSize = 14,
 				TextColor3 = Theme.Text,
 				TextWrapped = true,
 			})
@@ -1889,7 +1776,7 @@ function MainUIEngine:CreateHub()
 					Text = description,
 					Size = UDim2.new(1, 0, 0, 14),
 					AutomaticSize = Enum.AutomaticSize.Y,
-					TextSize = 14,
+					TextSize = 12,
 					TextColor3 = Theme.SecondaryText,
 					TextWrapped = true,
 				})
@@ -1911,29 +1798,29 @@ function MainUIEngine:CreateHub()
 			callback = callback or function() end
 			local state = defaultState :: boolean
 
-			local Container = createCardContainer(TabContent, 48)
+			local Container = createCardContainer(TabContent, 36)
 			local Label = createLabel(Container, {
 				Text = title or "",
-				Size = UDim2.new(1, -80, 1, 0),
-				Position = UDim2.new(0, 16, 0, 0),
-				Font = Enum.Font.GothamMedium,
-				TextSize = 14,
+				Size = UDim2.new(1, -55, 1, 0),
+				Position = UDim2.new(0, 12, 0, 0),
+				Font = Enum.Font.GothamBold,
+				TextSize = 13,
 				TextColor3 = Theme.Text,
 			})
 			registerTheme(Label, "TextColor3", "Text")
 
 			local Track = Instance.new("Frame")
-			Track.Size = UDim2.new(0, 44, 0, 24)
-			Track.Position = UDim2.new(1, -16, 0.5, 0)
+			Track.Size = UDim2.new(0, 36, 0, 20)
+			Track.Position = UDim2.new(1, -12, 0.5, 0)
 			Track.AnchorPoint = Vector2.new(1, 0.5)
 			Track.BackgroundColor3 = state and Theme.Accent or Theme.Toggle
 			Track.BorderSizePixel = 0
 			Track.Parent = Container
-			createCorner(Track, 12)
+			createCorner(Track, 20)
 
 			local Thumb = Instance.new("Frame")
-			Thumb.Size = UDim2.new(0, 16, 0, 16)
-			Thumb.Position = state and UDim2.new(1, -20, 0.5, 0) or UDim2.new(0, 4, 0.5, 0)
+			Thumb.Size = UDim2.new(0, 14, 0, 14)
+			Thumb.Position = state and UDim2.new(1, -17, 0.5, 0) or UDim2.new(0, 3, 0.5, 0)
 			Thumb.AnchorPoint = Vector2.new(0, 0.5)
 			Thumb.BackgroundColor3 = state and Theme.ThumbOn or Theme.ThumbOff
 			Thumb.BorderSizePixel = 0
@@ -1959,7 +1846,7 @@ function MainUIEngine:CreateHub()
 				tween(Track, { BackgroundColor3 = state 
 					and Theme.Accent or Theme.Toggle }, Animation.Fast)
 				tween(Thumb, {
-					Position = state and UDim2.new(1, -20, 0.5, 0) or UDim2.new(0, 4, 0.5, 0),
+					Position = state and UDim2.new(1, -17, 0.5, 0) or UDim2.new(0, 3, 0.5, 0),
 					BackgroundColor3 = state and Theme.ThumbOn or Theme.ThumbOff,
 				}, Animation.Fast)
 				if fireCallback and changed then
@@ -1971,8 +1858,7 @@ function MainUIEngine:CreateHub()
 				updateToggle(not state, true)
 			end))
 
-			interactive(ClickBtn, Container, function() return Theme.Card end)
-			createCorner(ClickBtn, 8)
+			addHover(Container, { BackgroundTransparency = 0 }, { BackgroundTransparency = 0.15 })
 
 			local Handle = {
 				Set = function(v: boolean) updateToggle(v, true) end,
@@ -2016,36 +1902,29 @@ function MainUIEngine:CreateHub()
 			local open = false
 			callback = callback or function() end
 
-			local HEADER_HEIGHT = 60
+			local HEADER_HEIGHT = 44
 
 			local Container = createCardContainer(TabContent, HEADER_HEIGHT)
 			Container.ClipsDescendants = true
-			createTitleSub(Container, title, subtitle, 136)
+			createTitleSub(Container, title, subtitle, 110)
 
 			local SelectorBtn = Instance.new("TextButton")
-			SelectorBtn.Size = UDim2.new(0, 128, 0, 44)
+			SelectorBtn.Size = UDim2.new(0, 96, 0, 26)
 			SelectorBtn.Position = UDim2.new(1, -12, 0, 8)
 			SelectorBtn.AnchorPoint = Vector2.new(1, 0)
 			SelectorBtn.BackgroundColor3 = Theme.Button
-			SelectorBtn.Text = current ~= nil and tostring(current) or "Select"
-			SelectorBtn.TextTruncate = Enum.TextTruncate.AtEnd
+			SelectorBtn.Text = (current and tostring(current) or "N/A") .. "  ∨"
 			SelectorBtn.TextSize = 12
 			SelectorBtn.Font = Enum.Font.GothamBold
 			SelectorBtn.TextColor3 = Theme.Text
 			SelectorBtn.AutoButtonColor = false
 			SelectorBtn.Parent = Container
-			createCorner(SelectorBtn, 8)
-			local SelectorPadding = Instance.new("UIPadding")
-			SelectorPadding.PaddingLeft = UDim.new(0, 8)
-			SelectorPadding.PaddingRight = UDim.new(0, 28)
-			SelectorPadding.Parent = SelectorBtn
-			local Chevron, setChevron = createIcon(SelectorBtn, "chevron", "SecondaryText")
-			Chevron.Position = UDim2.new(1, 16, 0.5, 0)
+			createCorner(SelectorBtn, 6)
 			local SelStroke = createStroke(SelectorBtn, Theme.Border, 1)
 			registerTheme(SelectorBtn, "BackgroundColor3", "Button")
 			registerTheme(SelectorBtn, "TextColor3", "Text")
 			registerTheme(SelStroke, "Color", "Border")
-			interactive(SelectorBtn, nil, function() return Theme.Button end)
+			addHover(SelectorBtn, { BackgroundTransparency = 0 }, { BackgroundTransparency = 0.2 })
 
 			local DropList = Instance.new("Frame")
 			DropList.Size = UDim2.new(1, -24, 0, 0)
@@ -2063,8 +1942,8 @@ function MainUIEngine:CreateHub()
 			local entries: { { Value: any, Button: TextButton } } = {}
 
 			local function setIndicator()
-				SelectorBtn.Text = current ~= nil and tostring(current) or "Select"
-				if setChevron then setChevron(open) end
+				SelectorBtn.Text = (current and tostring(current) 
+					or "N/A") .. (open and "  ∧" or "  ∨")
 			end
 
 			local function resizeContainer()
@@ -2093,7 +1972,6 @@ function MainUIEngine:CreateHub()
 					entry.Button.BackgroundColor3 = bg
 				end
 				entry.Button.TextColor3 = fg
-				entry.Button.Text = (isSelected and "✓  " or "") .. tostring(entry.Value)
 			end
 
 			local function selectOption(opt: any, fireCallback: boolean)
@@ -2111,21 +1989,19 @@ function MainUIEngine:CreateHub()
 
 			for _, opt in ipairs(cleanOptions) do
 				local OptBtn = Instance.new("TextButton")
-				OptBtn.Size = UDim2.new(1, 0, 0, 44)
+				OptBtn.Size = UDim2.new(1, 0, 0, 24)
 				OptBtn.Text = tostring(opt)
 				OptBtn.TextSize = 12
 				OptBtn.Font = Enum.Font.Gotham
 				OptBtn.AutoButtonColor = false
 				OptBtn.Parent = DropList
-				createCorner(OptBtn, 8)
+				createCorner(OptBtn, 4)
 
 				local entry = { Value = opt, Button = OptBtn }
 				table.insert(entries, entry)
 				setOptionVisual(entry, opt == current, false)
 
-				interactive(OptBtn, nil, function()
-					return opt == current and Theme.Accent or Theme.Button
-				end)
+				addHover(OptBtn, { BackgroundTransparency = 0 }, { BackgroundTransparency = 0.25 })
 
 				track(OptBtn.MouseButton1Click:Connect(function()
 					selectOption(opt, true)
@@ -2249,12 +2125,12 @@ function MainUIEngine:CreateHub()
 
 			local current = roundToStep(defV)
 
-			local Container = createCardContainer(TabContent, 88)
-			createTitleSub(Container, title, subtitle, 80, true)
+			local Container = createCardContainer(TabContent, 56)
+			createTitleSub(Container, title, subtitle, 65)
 
 			local ValPill = Instance.new("Frame")
-			ValPill.Size = UDim2.new(0, 64, 0, 24)
-			ValPill.Position = UDim2.new(1, -16, 0, 12)
+			ValPill.Size = UDim2.new(0, 48, 0, 20)
+			ValPill.Position = UDim2.new(1, -12, 0, 8)
 			ValPill.AnchorPoint = Vector2.new(1, 0)
 			ValPill.BackgroundColor3 = Theme.Button
 			ValPill.BorderSizePixel = 0
@@ -2270,8 +2146,8 @@ function MainUIEngine:CreateHub()
 			registerTheme(ValLbl, "TextColor3", "Text")
 
 			local Track = Instance.new("Frame")
-			Track.Size = UDim2.new(1, -32, 0, 6)
-			Track.Position = UDim2.new(0, 16, 1, -24)
+			Track.Size = UDim2.new(1, -24, 0, 6)
+			Track.Position = UDim2.new(0, 12, 1, -12)
 			Track.BackgroundColor3 = Theme.Toggle
 			Track.BorderSizePixel = 0
 			Track.Parent = Container
@@ -2291,19 +2167,19 @@ function MainUIEngine:CreateHub()
 			registerTheme(Fill, "BackgroundColor3", "Accent")
 
 			local Knob = Instance.new("Frame")
-			Knob.Size = UDim2.new(0, 16, 0, 16)
+			Knob.Size = UDim2.new(0, 12, 0, 12)
 			Knob.Position = UDim2.new(pctOf(current), 0, 0.5, 0)
 			Knob.AnchorPoint = Vector2.new(0.5, 0.5)
 			Knob.BackgroundColor3 = Theme.Accent
 			Knob.BorderSizePixel = 0
 			Knob.ZIndex = 3
 			Knob.Parent = Track
-			createCorner(Knob, 8)
+			createCorner(Knob, 12)
 			registerTheme(Knob, "BackgroundColor3", "Accent")
 
 			local DragBtn = Instance.new("TextButton")
-			DragBtn.Size = UDim2.new(1, 0, 0, 44)
-			DragBtn.Position = UDim2.new(0, 0, 1, -44)
+			DragBtn.Size = UDim2.new(1, 0, 0, 20)
+			DragBtn.Position = UDim2.new(0, 0, 1, -18)
 			DragBtn.BackgroundTransparency = 1
 			DragBtn.Text = ""
 			DragBtn.Parent = Container
@@ -2356,50 +2232,30 @@ function MainUIEngine:CreateHub()
 		function Tab:CreateButton(title: string?, subtitle: string?, callback: (() -> ())?)
 			callback = callback or function() end
 
-			local Container = createCardContainer(TabContent, 60)
-			createTitleSub(Container, title, subtitle, 104)
+			local Container = createCardContainer(TabContent, 44)
+			createTitleSub(Container, title, subtitle, 85)
 
 			local ActBtn = Instance.new("TextButton")
-			ActBtn.Size = UDim2.new(0, 96, 0, 44)
-			ActBtn.Position = UDim2.new(1, -8, 0.5, 0)
+			ActBtn.Size = UDim2.new(0, 70, 0, 26)
+			ActBtn.Position = UDim2.new(1, -12, 0.5, 0)
 			ActBtn.AnchorPoint = Vector2.new(1, 0.5)
-			ActBtn.Text = "Run"
-			ActBtn.TextSize = 14
+			ActBtn.BackgroundColor3 = Theme.Button
+			ActBtn.Text = "Click"
+			ActBtn.TextSize = 11
 			ActBtn.Font = Enum.Font.GothamBold
+			ActBtn.TextColor3 = Theme.Text
+			ActBtn.AutoButtonColor = false
 			ActBtn.Parent = Container
-			createCorner(ActBtn, 8)
+			createCorner(ActBtn, 6)
+			local ActStroke = createStroke(ActBtn, Theme.Border, 1)
 			registerTheme(ActBtn, "BackgroundColor3", "Button")
 			registerTheme(ActBtn, "TextColor3", "Text")
-			interactive(ActBtn, nil, function() return Theme.Button end)
+			registerTheme(ActStroke, "Color", "Border")
+			addHover(ActBtn, { BackgroundTransparency = 0 }, { BackgroundTransparency = 0.25 })
 
-			-- Estados controlados por atributo:
-			-- button:SetAttribute("Disabled", true) / button:SetAttribute("Loading", true)
-			local idleText = ActBtn.Text
-			local function refreshState()
-				local loading = ActBtn:GetAttribute("Loading") == true
-				local disabled = ActBtn:GetAttribute("Disabled") == true
-				if loading then
-					if ActBtn.Text ~= "Loading…" then idleText = ActBtn.Text end
-					ActBtn.Text = "Loading…"
-				elseif ActBtn.Text == "Loading…" then
-					ActBtn.Text = idleText
-				end
-				ActBtn.TextColor3 = (loading or disabled) and Theme.DisabledText or Theme.Text
-			end
-			track(ActBtn:GetAttributeChangedSignal("Loading"):Connect(refreshState))
-			track(ActBtn:GetAttributeChangedSignal("Disabled"):Connect(refreshState))
-			registerRefresher(refreshState)
-
-			-- O callback roda em outra thread; o botão mostra "Loading…" até ele terminar.
 			track(ActBtn.MouseButton1Click:Connect(function()
-				if Destroyed or ActBtn:GetAttribute("Disabled") or ActBtn:GetAttribute("Loading") then
-					return
-				end
-				ActBtn:SetAttribute("Loading", true)
-				task.spawn(function()
-					pcall(callback)
-					if not Destroyed then ActBtn:SetAttribute("Loading", false) end
-				end)
+				if Destroyed then return end
+				pcall(callback)
 			end))
 
 			return ActBtn
@@ -2420,35 +2276,34 @@ function MainUIEngine:CreateHub()
 			local h, s, v = color:ToHSV()
 			local open = false
 
-			local HEADER_HEIGHT = 60
-			local EXPANDED_HEIGHT = 112
+			local HEADER_HEIGHT = 42
+			local EXPANDED_HEIGHT = 128
 
 			local Container = createCardContainer(TabContent, HEADER_HEIGHT)
 			Container.ClipsDescendants = true
-			createTitleSub(Container, title, subtitle, 72)
+			createTitleSub(Container, title, subtitle, 55)
 
 			local PreviewBtn = Instance.new("TextButton")
-			PreviewBtn.Size = UDim2.new(0, 56, 0, 44)
-			PreviewBtn.Position = UDim2.new(1, -8, 0, 8)
+			PreviewBtn.Size = UDim2.new(0, 32, 0, 22)
+			PreviewBtn.Position = UDim2.new(1, -12, 0, 10)
 			PreviewBtn.AnchorPoint = Vector2.new(1, 0)
 			PreviewBtn.BackgroundColor3 = color
 			PreviewBtn.Text = ""
 			PreviewBtn.AutoButtonColor = false
 			PreviewBtn.Parent = Container
-			createCorner(PreviewBtn, 8)
-			local PreviewStroke = createStroke(PreviewBtn, Theme.BorderActive, 1)
-			registerTheme(PreviewStroke, "Color", "BorderActive")
-			track(PreviewBtn.SelectionGained:Connect(function() PreviewStroke.Thickness = 2 end))
-			track(PreviewBtn.SelectionLost:Connect(function() PreviewStroke.Thickness = 1 end))
+			createCorner(PreviewBtn, 6)
+			local PreviewStroke = createStroke(PreviewBtn, Theme.Accent, 1.2)
+			registerTheme(PreviewStroke, "Color", "Accent")
+			addHover(PreviewBtn, { BackgroundTransparency = 0 }, { BackgroundTransparency = 0.15 })
 
 			local Panel = Instance.new("Frame")
-			Panel.Size = UDim2.new(1, -32, 0, 96)
-			Panel.Position = UDim2.new(0, 16, 0, HEADER_HEIGHT + 4)
+			Panel.Size = UDim2.new(1, -24, 0, 86)
+			Panel.Position = UDim2.new(0, 12, 0, HEADER_HEIGHT + 2)
 			Panel.BackgroundTransparency = 1
 			Panel.Parent = Container
 
 			local SVBox = Instance.new("Frame")
-			SVBox.Size = UDim2.new(1, -36, 1, 0)
+			SVBox.Size = UDim2.new(1, -26, 1, 0)
 			SVBox.BackgroundTransparency = 1
 			SVBox.BorderSizePixel = 0
 			SVBox.ClipsDescendants = false
@@ -2501,7 +2356,7 @@ function MainUIEngine:CreateHub()
 			createStroke(SVDot, Color3.fromRGB(0, 0, 0), 1.5)
 
 			local HueBar = Instance.new("Frame")
-			HueBar.Size = UDim2.new(0, 24, 1, 0)
+			HueBar.Size = UDim2.new(0, 18, 1, 0)
 			HueBar.Position = UDim2.new(1, 0, 0, 0)
 			HueBar.AnchorPoint = Vector2.new(1, 0)
 			HueBar.BorderSizePixel = 0
@@ -2618,26 +2473,25 @@ function MainUIEngine:CreateHub()
 			local currentKey = defaultKey :: Enum.KeyCode
 			local listening = false
 
-			local Container = createCardContainer(TabContent, 60)
-			createTitleSub(Container, title, subtitle or "Click and press a key", 120)
+			local Container = createCardContainer(TabContent, 44)
+			createTitleSub(Container, title, subtitle or "Click and press a key", 85)
 
 			local KeyBtn = Instance.new("TextButton")
-			KeyBtn.Size = UDim2.new(0, 112, 0, 44)
-			KeyBtn.Position = UDim2.new(1, -8, 0.5, 0)
+			KeyBtn.Size = UDim2.new(0, 70, 0, 26)
+			KeyBtn.Position = UDim2.new(1, -12, 0.5, 0)
 			KeyBtn.AnchorPoint = Vector2.new(1, 0.5)
 			KeyBtn.BackgroundColor3 = Theme.Button
 			KeyBtn.Text = currentKey.Name
-			KeyBtn.TextSize = 12
-			KeyBtn.TextTruncate = Enum.TextTruncate.AtEnd
+			KeyBtn.TextSize = 11
 			KeyBtn.Font = Enum.Font.GothamBold
 			KeyBtn.TextColor3 = Theme.Text
 			KeyBtn.AutoButtonColor = false
 			KeyBtn.Parent = Container
-			createCorner(KeyBtn, 8)
+			createCorner(KeyBtn, 6)
 			local KeyStroke = createStroke(KeyBtn, Theme.Border, 1)
 			registerTheme(KeyBtn, "BackgroundColor3", "Button")
 			registerTheme(KeyBtn, "TextColor3", "Text")
-			interactive(KeyBtn, nil, function() return Theme.Button end)
+			addHover(KeyBtn, { BackgroundTransparency = 0 }, { BackgroundTransparency = 0.25 })
 
 			registerRefresher(function()
 				KeyStroke.Color = listening and Theme.Accent or Theme.Border
@@ -2687,7 +2541,7 @@ function MainUIEngine:CreateHub()
 				listening = true
 				HubState.KeybindCapture = captureFn
 				HubState.KeybindCancel = stopListening
-				KeyBtn.Text = "Press a key"
+				KeyBtn.Text = "..."
 				tween(KeyStroke, { Color = Theme.Accent }, Animation.Fast)
 			end))
 
@@ -2717,8 +2571,8 @@ function MainUIEngine:CreateHub()
 				Text = text or "",
 				Size = UDim2.new(1, 0, 0, 16),
 				AutomaticSize = Enum.AutomaticSize.Y,
-				Font = Enum.Font.GothamMedium,
-				TextSize = 14,
+				Font = Enum.Font.GothamBold,
+				TextSize = 13,
 				TextColor3 = Theme.Text,
 				TextWrapped = true,
 			})
@@ -2738,14 +2592,14 @@ function MainUIEngine:CreateHub()
 
 			local Layout = Instance.new("UIListLayout")
 			Layout.SortOrder = Enum.SortOrder.LayoutOrder
-			Layout.Padding = UDim.new(0, 4)
+			Layout.Padding = UDim.new(0, 2)
 			Layout.Parent = Container
 
 			if title and title ~= "" then
 				local TitleLbl = createLabel(Container, {
 					Text = title, Size = UDim2.new(1, 0, 0, 15),
 					AutomaticSize = Enum.AutomaticSize.Y,
-					Font = Enum.Font.GothamBold, TextSize = 16, 
+					Font = Enum.Font.GothamBold, TextSize = 13, 
 					TextColor3 = Theme.Text, TextWrapped = true,
 				})
 				registerTheme(TitleLbl, "TextColor3", "Text")
@@ -2753,7 +2607,7 @@ function MainUIEngine:CreateHub()
 			local BodyLbl = createLabel(Container, {
 				Text = body or "", Size = UDim2.new(1, 0, 0, 13),
 				AutomaticSize = Enum.AutomaticSize.Y,
-				TextSize = 14, TextColor3 = Theme.SecondaryText, TextWrapped = true,
+				TextSize = 12, TextColor3 = Theme.SecondaryText, TextWrapped = true,
 			})
 			registerTheme(BodyLbl, "TextColor3", "SecondaryText")
 
@@ -2768,7 +2622,6 @@ function MainUIEngine:CreateHub()
 			Line.Size = UDim2.new(1, 0, 0, 1)
 			Line.BackgroundColor3 = Theme.Border
 			Line.BorderSizePixel = 0
-			Line.BackgroundTransparency = 0.5
 			Line.Parent = TabContent
 			registerTheme(Line, "BackgroundColor3", "Border")
 			return Line
@@ -2789,24 +2642,23 @@ function MainUIEngine:CreateHub()
 			-- (components are still added in LayoutOrder, top to bottom).
 			local Header = createLabel(TabContent, {
 				Text = string.upper(title or ""),
-				Size = UDim2.new(1, 0, 0, 32),
+				Size = UDim2.new(1, 0, 0, 14),
 				Font = Enum.Font.GothamBold,
-				TextSize = 12,
+				TextSize = 11,
 				TextColor3 = Theme.SecondaryText,
 			})
 			registerTheme(Header, "TextColor3", "SecondaryText")
-			Header.TextYAlignment = Enum.TextYAlignment.Bottom
 			return Tab
 		end
 
 		function Tab:CreateBadge(text: string?, colorKey: string?)
 			local key = (colorKey and Theme[colorKey]) and colorKey or "Accent"
 			local Badge = Instance.new("Frame")
-			Badge.Size = UDim2.new(0, 0, 0, 24)
+			Badge.Size = UDim2.new(0, 0, 0, 18)
 			Badge.AutomaticSize = Enum.AutomaticSize.X
 			Badge.BackgroundColor3 = (Theme :: any)[key]
 			Badge.Parent = TabContent
-			createCorner(Badge, 12)
+			createCorner(Badge, 9)
 			registerTheme(Badge, "BackgroundColor3", key)
 
 			local Padding = Instance.new("UIPadding")
@@ -2817,7 +2669,7 @@ function MainUIEngine:CreateHub()
 			local Lbl = createLabel(Badge, {
 				Text = text or "", Size = UDim2.new(0, 0, 1, 0),
 				AutomaticSize = Enum.AutomaticSize.X,
-				Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = Theme.OnAccentText,
+				Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = Theme.OnAccentText,
 				TextXAlignment = Enum.TextXAlignment.Center,
 			})
 			registerTheme(Lbl, "TextColor3", "OnAccentText")
@@ -2832,23 +2684,23 @@ function MainUIEngine:CreateHub()
 			-- state: "Success" | "Warning" | "Error" | "Info" (defaults to Info)
 			local stateKeyMap = { Success = "Success",
 				Warning = "Warning", Error = "DangerText", Info = "Info" }
-			local Container = createCardContainer(TabContent, 48)
+			local Container = createCardContainer(TabContent, 34)
 			local Label = createLabel(Container, {
-				Text = title or "", Size = UDim2.new(1, -128, 1, 0), Position = UDim2.new(0, 16, 0, 0),
-				Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = Theme.Text,
+				Text = title or "", Size = UDim2.new(1, -70, 1, 0), Position = UDim2.new(0, 12, 0, 0),
+				Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = Theme.Text,
 			})
 			registerTheme(Label, "TextColor3", "Text")
 
 			local Dot = Instance.new("Frame")
 			Dot.Size = UDim2.new(0, 8, 0, 8)
-			Dot.Position = UDim2.new(1, -104, 0.5, 0)
+			Dot.Position = UDim2.new(1, -58, 0.5, 0)
 			Dot.AnchorPoint = Vector2.new(0, 0.5)
 			Dot.Parent = Container
 			createCorner(Dot, 8)
 
 			local StatusLbl = createLabel(Container, {
-				Text = "", Size = UDim2.new(0, 72, 1, 0), Position = UDim2.new(1, -88, 0, 0),
-				TextSize = 12, TextXAlignment = Enum.TextXAlignment.Right,
+				Text = "", Size = UDim2.new(0, 44, 1, 0), Position = UDim2.new(1, -44, 0, 0),
+				TextSize = 11, TextXAlignment = Enum.TextXAlignment.Right,
 			})
 
 			local currentState = ""
@@ -2874,19 +2726,19 @@ function MainUIEngine:CreateHub()
 			if maxV <= minV then maxV = minV + 1 end
 			local current = math.clamp(tonumber(default) or minV, minV, maxV)
 
-			local Container = createCardContainer(TabContent, 56)
-			createTitleSub(Container, title, "", 56, true)
+			local Container = createCardContainer(TabContent, 44)
+			createTitleSub(Container, title, "", 55)
 
 			local PctLbl = createLabel(Container, {
-				Text = "0%", Size = UDim2.new(0, 44, 0, 16), Position = UDim2.new(1, -16, 0, 12),
-				AnchorPoint = Vector2.new(1, 0), Font = Enum.Font.GothamBold, TextSize = 12,
+				Text = "0%", Size = UDim2.new(0, 44, 0, 16), Position = UDim2.new(1, -12, 0, 6),
+				AnchorPoint = Vector2.new(1, 0), Font = Enum.Font.GothamBold, TextSize = 11,
 				TextColor3 = Theme.Text, TextXAlignment = Enum.TextXAlignment.Right,
 			})
 			registerTheme(PctLbl, "TextColor3", "Text")
 
 			local Track = Instance.new("Frame")
-			Track.Size = UDim2.new(1, -32, 0, 6)
-			Track.Position = UDim2.new(0, 16, 1, -16)
+			Track.Size = UDim2.new(1, -24, 0, 6)
+			Track.Position = UDim2.new(0, 12, 1, -12)
 			Track.BackgroundColor3 = Theme.Toggle
 			Track.BorderSizePixel = 0
 			Track.Parent = Container
@@ -2919,13 +2771,13 @@ function MainUIEngine:CreateHub()
 			-- or a short glyph works well) unless it looks like an asset id,
 			-- in which case an ImageLabel is used instead.
 			callback = callback or function() end
-			local Container = createCardContainer(TabContent, 48)
+			local Container = createCardContainer(TabContent, 40)
 
 			local isAsset = type(icon) == "string" and icon:match("^rbxassetid://") ~= nil
 			if isAsset then
 				local Img = Instance.new("ImageLabel")
 				Img.Size = UDim2.new(0, 20, 0, 20)
-				Img.Position = UDim2.new(0, 16, 0.5, 0)
+				Img.Position = UDim2.new(0, 10, 0.5, 0)
 				Img.AnchorPoint = Vector2.new(0, 0.5)
 				Img.BackgroundTransparency = 1
 				Img.Image = icon
@@ -2933,16 +2785,16 @@ function MainUIEngine:CreateHub()
 			else
 				createLabel(Container, {
 					Text = icon or "•", Size = UDim2.new(0, 20, 1, 0), 
-					Position = UDim2.new(0, 16, 0, 0),
-					Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = Theme.Text,
+					Position = UDim2.new(0, 10, 0, 0),
+					Font = Enum.Font.GothamBold, TextSize = 15, TextColor3 = Theme.Text,
 					TextXAlignment = Enum.TextXAlignment.Center,
 				})
 			end
 
 			local Label = createLabel(Container, {
-				Text = title or "", Size = UDim2.new(1, -64, 1, 0), 
-				Position = UDim2.new(0, 48, 0, 0),
-				Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = Theme.Text,
+				Text = title or "", Size = UDim2.new(1, -44, 1, 0), 
+				Position = UDim2.new(0, 38, 0, 0),
+				Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = Theme.Text,
 			})
 			registerTheme(Label, "TextColor3", "Text")
 
@@ -2951,8 +2803,7 @@ function MainUIEngine:CreateHub()
 			ClickBtn.BackgroundTransparency = 1
 			ClickBtn.Text = ""
 			ClickBtn.Parent = Container
-			createCorner(ClickBtn, 8)
-			interactive(ClickBtn, Container, function() return Theme.Card end)
+			addHover(Container, { BackgroundTransparency = 0 }, { BackgroundTransparency = 0.15 })
 			track(ClickBtn.MouseButton1Click:Connect(function()
 				if Destroyed then return end
 				pcall(callback)
@@ -2970,15 +2821,19 @@ function MainUIEngine:CreateHub()
 			callback = callback or function() end
 			local currentText = defaultText or ""
 
-			local Container = createCardContainer(TabContent, 100)
-			createTitleSub(Container, title, subtitle, 16, true)
+			local Container = createCardContainer(TabContent, 44)
+			createTitleSub(Container, title, subtitle, 0)
+			-- The title/subtitle pair from createTitleSub is used only for the
+			-- label; the input box takes the whole width below it, so this
+			-- component uses a taller card instead of a right-aligned control.
+			Container.Size = UDim2.new(1, 0, 0, 60)
 
 			local Box = Instance.new("TextBox")
-			Box.Size = UDim2.new(1, -32, 0, 44)
-			Box.Position = UDim2.new(0, 16, 0, 48)
+			Box.Size = UDim2.new(1, -24, 0, 24)
+			Box.Position = UDim2.new(0, 12, 0, 30)
 			Box.BackgroundColor3 = Theme.Button
 			Box.Font = Enum.Font.Gotham
-			Box.TextSize = 14
+			Box.TextSize = 12
 			Box.TextColor3 = Theme.Text
 			Box.PlaceholderText = placeholder or ""
 			Box.PlaceholderColor3 = Theme.SecondaryText
@@ -2986,24 +2841,18 @@ function MainUIEngine:CreateHub()
 			Box.ClearTextOnFocus = false
 			Box.TextXAlignment = Enum.TextXAlignment.Left
 			Box.Parent = Container
-			createCorner(Box, 8)
+			createCorner(Box, 6)
 			local BoxStroke = createStroke(Box, Theme.Border, 1)
 			registerTheme(Box, "BackgroundColor3", "Button")
 			registerTheme(Box, "TextColor3", "Text")
 			registerTheme(BoxStroke, "Color", "Border")
 
 			local Padding = Instance.new("UIPadding")
-			Padding.PaddingLeft = UDim.new(0, 12)
-			Padding.PaddingRight = UDim.new(0, 12)
+			Padding.PaddingLeft = UDim.new(0, 8)
+			Padding.PaddingRight = UDim.new(0, 8)
 			Padding.Parent = Box
 
-			track(Box.Focused:Connect(function()
-				BoxStroke.Color = Theme.Accent
-				BoxStroke.Thickness = 2
-			end))
 			track(Box.FocusLost:Connect(function(enterPressed)
-				BoxStroke.Color = Theme.Border
-				BoxStroke.Thickness = 1
 				if Destroyed then return end
 				currentText = Box.Text
 				pcall(callback, currentText, enterPressed)
@@ -3028,14 +2877,13 @@ function MainUIEngine:CreateHub()
 		function Tab:CreateSearchBox(placeholder: string?, callback: ((string) -> ())?)
 			callback = callback or function() end
 
-			local Container = createCardContainer(TabContent, 80)
-			createTitleSub(Container, "Search", "", 16, true)
+			local Container = createCardContainer(TabContent, 36)
 			local Box = Instance.new("TextBox")
-			Box.Size = UDim2.new(1, -32, 0, 44)
-			Box.Position = UDim2.new(0, 16, 0, 32)
+			Box.Size = UDim2.new(1, -24, 1, -8)
+			Box.Position = UDim2.new(0, 12, 0, 4)
 			Box.BackgroundTransparency = 1
 			Box.Font = Enum.Font.Gotham
-			Box.TextSize = 14
+			Box.TextSize = 13
 			Box.TextColor3 = Theme.Text
 			Box.PlaceholderText = placeholder or "Search..."
 			Box.PlaceholderColor3 = Theme.SecondaryText
@@ -3092,12 +2940,12 @@ function MainUIEngine:CreateHub()
 				end
 			end
 
-			local HEADER_HEIGHT = (description and description ~= "") and 56 or 44
-			local LIST_HEIGHT = 212 -- 4 linhas e meia: o corte indica rolagem
+			local HEADER_HEIGHT = (description and description ~= "") and 40 or 26
+			local LIST_HEIGHT = 160
 
 			local Outer = Instance.new("Frame")
-			Outer.Size = UDim2.new(1, 0, 0, HEADER_HEIGHT + (searchEnabled and 68 or 0) + 
-				LIST_HEIGHT + 8)
+			Outer.Size = UDim2.new(1, 0, 0, HEADER_HEIGHT + (searchEnabled and 32 or 0) + 
+				LIST_HEIGHT + 10)
 			Outer.BackgroundColor3 = Theme.Card
 			Outer.BorderSizePixel = 0
 			Outer.Parent = TabContent
@@ -3106,11 +2954,16 @@ function MainUIEngine:CreateHub()
 			registerTheme(Outer, "BackgroundColor3", "Card")
 			registerTheme(OuterStroke, "Color", "Border")
 
-			createTitleSub(Outer, title, description, 136, true)
+			local HeaderTitle, HeaderSub = createTitleSub(Outer, title, description, 60)
+			HeaderTitle.Position = UDim2.new(0, 12, 0, 6)
+			HeaderSub.Position = UDim2.new(0, 12, 0, 22)
+			if not description or description == "" then
+				HeaderSub.Visible = false
+			end
 
 			local CountLbl = createLabel(Outer, {
-				Text = "0", Size = UDim2.new(0, 112, 0, 18), Position = UDim2.new(1, -16, 0, 12),
-				AnchorPoint = Vector2.new(1, 0), TextSize = 12, TextColor3 = Theme.SecondaryText,
+				Text = "0", Size = UDim2.new(0, 48, 0, 16), Position = UDim2.new(1, -12, 0, 6),
+				AnchorPoint = Vector2.new(1, 0), TextSize = 11, TextColor3 = Theme.SecondaryText,
 				TextXAlignment = Enum.TextXAlignment.Right,
 			})
 			registerTheme(CountLbl, "TextColor3", "SecondaryText")
@@ -3120,14 +2973,9 @@ function MainUIEngine:CreateHub()
 			local yCursor = HEADER_HEIGHT
 
 			if searchEnabled then
-				local SearchLabel = createLabel(Outer, {
-					Text = "Search", TextSize = 12,
-					Size = UDim2.new(1, -32, 0, 16), Position = UDim2.new(0, 16, 0, yCursor),
-				})
-				registerTheme(SearchLabel, "TextColor3", "SecondaryText")
 				local SearchContainer = Instance.new("Frame")
-				SearchContainer.Size = UDim2.new(1, -32, 0, 44)
-				SearchContainer.Position = UDim2.new(0, 16, 0, yCursor + 20)
+				SearchContainer.Size = UDim2.new(1, -24, 0, 26)
+				SearchContainer.Position = UDim2.new(0, 12, 0, yCursor)
 				SearchContainer.BackgroundColor3 = Theme.Button
 				SearchContainer.Parent = Outer
 				createCorner(SearchContainer, 6)
@@ -3138,7 +2986,7 @@ function MainUIEngine:CreateHub()
 				SearchBox.Position = UDim2.new(0, 8, 0, 0)
 				SearchBox.BackgroundTransparency = 1
 				SearchBox.Font = Enum.Font.Gotham
-				SearchBox.TextSize = 14
+				SearchBox.TextSize = 12
 				SearchBox.TextColor3 = Theme.Text
 				SearchBox.PlaceholderText = "Search..."
 				SearchBox.PlaceholderColor3 = Theme.SecondaryText
@@ -3148,7 +2996,7 @@ function MainUIEngine:CreateHub()
 				SearchBox.Parent = SearchContainer
 				registerTheme(SearchBox, "TextColor3", "Text")
 
-				yCursor += 68
+				yCursor += 32
 			end
 
 			local ListScroll = Instance.new("ScrollingFrame")
@@ -3165,37 +3013,16 @@ function MainUIEngine:CreateHub()
 
 			local ListLayout = Instance.new("UIListLayout")
 			ListLayout.SortOrder = Enum.SortOrder.LayoutOrder
-			ListLayout.Padding = UDim.new(0, 4)
+			ListLayout.Padding = UDim.new(0, 3)
 			ListLayout.Parent = ListScroll
 
 			local EmptyLbl = createLabel(ListScroll, {
-				Text = "No items yet", Size = UDim2.new(1, 0, 0, 44), TextColor3 = Theme.SecondaryText,
-				TextXAlignment = Enum.TextXAlignment.Center, TextSize = 14, TextWrapped = true,
+				Text = "No items", Size = UDim2.new(1, 0, 0, 24), TextColor3 = Theme.SecondaryText,
+				TextXAlignment = Enum.TextXAlignment.Center, TextSize = 12,
 			})
-			EmptyLbl.LayoutOrder = 0
-
-			-- Opcional: opts.EmptyAction = { Text = "Add item", Callback = fn }
-			local EmptyBtn: TextButton? = nil
-			if typeof(opts.EmptyAction) == "table" then
-				local btn = Instance.new("TextButton")
-				btn.LayoutOrder = 1
-				btn.Size = UDim2.new(1, 0, 0, 44)
-				btn.Text = tostring(opts.EmptyAction.Text or "Add item")
-				btn.Font = Enum.Font.GothamBold
-				btn.TextSize = 14
-				btn.Parent = ListScroll
-				createCorner(btn, 8)
-				registerTheme(btn, "BackgroundColor3", "Accent")
-				registerTheme(btn, "TextColor3", "OnAccentText")
-				interactive(btn, nil, function() return Theme.Accent end)
-				track(btn.MouseButton1Click:Connect(function()
-					if opts.EmptyAction.Callback then pcall(opts.EmptyAction.Callback) end
-				end))
-				EmptyBtn = btn
-			end
 			registerTheme(EmptyLbl, "TextColor3", "SecondaryText")
 
-			local rows: { [string]: { Frame: Frame, Label: TextLabel, Check: TextLabel } } = {}
+			local rows: { [string]: { Frame: Frame, Label: TextLabel, Check: Frame } } = {}
 
 			local function updateCount()
 				local n = 0
@@ -3226,8 +3053,7 @@ function MainUIEngine:CreateHub()
 				local isSel = selected[item] and true or false
 				row.Frame.BackgroundColor3 = isSel and Theme.Accent or Theme.Button
 				row.Label.TextColor3 = isSel and Theme.OnAccentText or Theme.Text
-				row.Check.TextColor3 = Theme.OnAccentText
-				row.Check.TextTransparency = isSel and 0 or 1
+				row.Check.BackgroundTransparency = isSel and 0 or 1
 			end
 
 			local function selectItem(item: string, isSelected: boolean)
@@ -3242,52 +3068,51 @@ function MainUIEngine:CreateHub()
 
 			local function applyFilter()
 				local q = string.lower(searchQuery)
-				local visible = 0
 				for _, item in ipairs(items) do
 					local row = rows[item]
 					if row then
 						row.Frame.Visible = (q == "" 
 							or string.find(string.lower(item), q, 1, true) ~= nil)
-						if row.Frame.Visible then visible += 1 end
 					end
 				end
-				EmptyLbl.Text = #items == 0 and "No items yet" or "No matches. Try another search."
-				EmptyLbl.Visible = visible == 0
-				if EmptyBtn then EmptyBtn.Visible = #items == 0 end
 			end
 
 			local function rebuildRows()
 				for _, row in pairs(rows) do row.Frame:Destroy() end
 				table.clear(rows)
 
+				EmptyLbl.Visible = (#items == 0)
+
 				for i, item in ipairs(items) do
 					local Row = Instance.new("Frame")
-					Row.Size = UDim2.new(1, 0, 0, 44)
+					Row.Size = UDim2.new(1, 0, 0, 26)
 					Row.BackgroundColor3 = Theme.Button
-					Row.LayoutOrder = i + 1
+					Row.LayoutOrder = i
 					Row.Parent = ListScroll
-					createCorner(Row, 8)
+					createCorner(Row, 5)
 
-					local Check = createLabel(Row, {
-						Text = "✓", Font = Enum.Font.GothamBold, TextSize = 14,
-						Size = UDim2.new(0, 16, 1, 0), Position = UDim2.new(0, 12, 0, 0),
-					})
+					local Check = Instance.new("Frame")
+					Check.Size = UDim2.new(0, 6, 0, 6)
+					Check.Position = UDim2.new(0, 8, 0.5, 0)
+					Check.AnchorPoint = Vector2.new(0, 0.5)
+					Check.BackgroundColor3 = Theme.OnAccentText
+					Check.BackgroundTransparency = 1
+					Check.Parent = Row
+					createCorner(Check, 6)
 
 					local Label = createLabel(Row, {
-						Text = item, Size = UDim2.new(1, -48, 1, 0),
-						Position = UDim2.new(0, 36, 0, 0),
-						TextSize = 14, TextColor3 = Theme.Text,
+						Text = item, Size = UDim2.new(1, -24, 1, 0),
+						Position = UDim2.new(0, 20, 0, 0),
+						TextSize = 12, TextColor3 = Theme.Text,
 					})
+
+					addHover(Row, { BackgroundTransparency = 0 }, { BackgroundTransparency = 0.2 })
 
 					local ClickBtn = Instance.new("TextButton")
 					ClickBtn.Size = UDim2.new(1, 0, 1, 0)
 					ClickBtn.BackgroundTransparency = 1
 					ClickBtn.Text = ""
 					ClickBtn.Parent = Row
-					createCorner(ClickBtn, 8)
-					interactive(ClickBtn, Row, function()
-						return selected[item] and Theme.Accent or Theme.Button
-					end)
 					track(ClickBtn.MouseButton1Click:Connect(function()
 						if Destroyed then return end
 						selectItem(item, not selected[item])
@@ -3476,10 +3301,7 @@ function MainUIEngine:CreateHub()
 			warnInvalid(("SetThemePreset: unknown preset '%s'"):format(tostring(name)))
 			return
 		end
-		-- Parte do tema base para não herdar cores do preset anterior.
-		local merged = table.clone(OriginalTheme)
-		for key, value in pairs(preset) do merged[key] = value end
-		UI:SetTheme(merged)
+		UI:SetTheme(preset)
 	end
 
 	--=========================================================
@@ -3749,5 +3571,4 @@ function MainUIEngine:CreateHub()
 
 	return UI
 end
-
 return MainUIEngine
