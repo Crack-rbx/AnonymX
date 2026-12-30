@@ -16,8 +16,8 @@ export type ListScripts = {
 }
 
 local Scripts: ScriptMap = {
-	Universal = "https://raw.githubusercontent.com/Crack-rbx/KantHub/cc52e4109543391588b1deff46062782ddce301c/Scripts/Universal.lua",
-	[73283852203739] = "https://raw.githubusercontent.com/Crack-rbx/KantHub/061d8460016be1ce5a6851449d54912eb428889c/Scripts/Brazilian-Army.lua",
+	Universal = "https://raw.githubusercontent.com/Crack-rbx/AnonymX/cc52e4109543391588b1deff46062782ddce301c/Scripts/Universal.lua",
+	[73283852203739] = "https://raw.githubusercontent.com/Crack-rbx/AnonymX/061d8460016be1ce5a6851449d54912eb428889c/Scripts/Brazilian-Army.lua",
 }
 
 -- HttpGet is an executor-provided method and is not in Roblox's DataModel type,
