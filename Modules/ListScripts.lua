@@ -60,6 +60,27 @@ local function getscript(placeId: number?): (string?, string?)
 	return response, nil
 end
 
+local function execute(code: string, chunkName: string?): (boolean, string?)
+	local loadOk, chunk, compileError = pcall(function(): (any, any)
+		return loadstring(code, chunkName)
+	end)
+
+	if not loadOk then
+		return false, "loadstring is unavailable: " .. tostring(chunk)
+	end
+
+	if not chunk then
+		return false, "Failed to compile the script: " .. tostring(compileError)
+	end
+
+	local runOk, runError = pcall(chunk)
+	if not runOk then
+		return false, "The script errored: " .. tostring(runError)
+	end
+
+	return true, nil
+end
+		
 local ListScripts: ListScripts = {
 	getscript = getscript,
 }
