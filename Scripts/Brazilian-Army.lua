@@ -1,10 +1,10 @@
 --[=[
- ██╗  ██╗ █████╗ ███╗   ██╗████████╗ ██╗  ██╗██╗   ██╗██████╗
- ██║ ██╔╝██╔══██╗████╗  ██║╚══██╔══╝ ██║  ██║██║   ██║██╔══██╗
- █████╔╝ ███████║██╔██╗ ██║   ██║    ███████║██║   ██║██████╔╝
- ██╔═██╗ ██╔══██║██║╚██╗██║   ██║    ██╔══██║██║   ██║██╔══██╗
- ██║  ██╗██║  ██║██║ ╚████║   ██║    ██║  ██║╚██████╔╝██████╔╝
- ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝   ╚═╝    ╚═╝  ╚═╝ ╚═════╝ ╚═════╝
+ █████╗ ███╗   ██╗ ██████╗ ███╗   ██╗██╗   ██╗███╗   ███╗  ██╗  ██╗
+██╔══██╗████╗  ██║██╔═══██╗████╗  ██║╚██╗ ██╔╝████╗ ████║  ╚██╗██╔╝
+███████║██╔██╗ ██║██║   ██║██╔██╗ ██║ ╚████╔╝ ██╔████╔██║   ╚███╔╝
+██╔══██║██║╚██╗██║██║   ██║██║╚██╗██║  ╚██╔╝  ██║╚██╔╝██║   ██╔██╗
+██║  ██║██║ ╚████║╚██████╔╝██║ ╚████║   ██║   ██║ ╚═╝ ██║  ██╔╝ ██╗
+╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═══╝   ╚═╝   ╚═╝     ╚═╝  ╚═╝  ╚═╝
                     @TavssDev @Crack-RBX
 --]=]
 local G2L = {};
@@ -197,7 +197,7 @@ if Environment.KantHubESPDestroy then
 end
 
 if not DrawingLibrary or type(DrawingLibrary.new) ~= "function" then
-	warn("[KantHub ESP] The Drawing library is not available.")
+	warn("[AnonymX] The Drawing library is not available.")
 	return nil
 end
 
@@ -256,7 +256,7 @@ local function warnOnce(label, message)
 	end
 
 	warned[label] = true
-	warn(format("[KantHub ESP] %s: %s", label, tostring(message)))
+	warn(format("[AnonymX] %s: %s", label, tostring(message)))
 end
 
 local function safeCall(label, callback, ...)
@@ -1752,7 +1752,7 @@ function Chars.Send(name, prefix)
 	lastSend = os.clock()
 	task.spawn(function()
 		if not sendChat(prefix .. "char me " .. name) then
-			warn("[KantHub] Could not send the chat command.")
+			warn("[AnonymX] Could not send the chat command.")
 		end
 	end)
 end
@@ -1762,15 +1762,15 @@ end;
 };
 G2L_MODULES[G2L["b"]] = {
 Closure = function()
-    local script = G2L["b"];-- ModuleScript: Work (client). Passed to UIBuilder as Context.Work.
--- Trash and grass jobs share the same movement code (no interface).
+    local script = G2L["b"];-- ModuleScript: Work (client). Передаётся в UIBuilder как Context.Work.
+-- Задания по сбору мусора и стрижке травы используют общий код перемещения (без интерфейса).
 local Players            = game:GetService("Players")
 local PathfindingService = game:GetService("PathfindingService")
 local PromptService      = game:GetService("ProximityPromptService")
 
-local lp = Players.LocalPlayer
+local localPlayer = Players.LocalPlayer
 
-local function criarAutoTrabalho()
+local function createAutoJob()
 	local CONFIG = {
 		SpeedMultiplier = 1.3,
 		ArriveMargin = 0.5,
@@ -1779,765 +1779,765 @@ local function criarAutoTrabalho()
 		TripTimeout = 60,
 		MaxRepaths = 8,
 		IgnoreTime = 15,
-		NomeDaTool = "lixo",      -- lowercase
-		EsperaTool = 3,           -- wait for the tool after pickup
-		EsperaGrama = 0.2,        -- minimum time on the grass before leaving
-		IntervaloTentativa = 1.1,
-		LimiteDesativado = 10,    -- give up if the prompt stays disabled
-		PassoAnalise = 2,         -- direct route sampling step
-		DistanciaPulo = 4,
-		IntervaloPulo = 0.06,
-		QuedaMaxima = 8,
-		IgnorarCortada = 30,
-		TentativasGrama = 4,      -- max activations per visit
-		EsperaCorte = 2,          -- wait for each activation to be confirmed
-		DesativadoCorte = 1.5,    -- disabled this long = already cut
-		IgnorarFalhaGrama = 60,
-		ToolGrama = "cortador de grama", -- lowercase
-		IntervaloAviso = 10,
-		AlcanceGrama = 6,         -- used when the prompt range is 0
+		TrashToolName = "lixo",      -- строчные буквы
+		ToolWaitTime = 3,           -- ожидание инструмента после подбора
+		GrassWaitTime = 0.2,        -- минимальное время на участке травы перед уходом
+		AttemptInterval = 1.1,
+		DisabledTimeout = 10,    -- прекратить попытки, если подсказка остаётся отключённой
+		AnalysisStep = 2,         -- шаг проверки прямого маршрута
+		JumpDistance = 4,
+		JumpInterval = 0.06,
+		MaxDrop = 8,
+		IgnoreCutTime = 30,
+		GrassAttempts = 4,      -- максимум активаций за одно посещение
+		CutWaitTime = 2,          -- ожидание подтверждения каждой активации
+		CutDisabledTime = 1.5,    -- если отключено столько времени, значит трава уже скошена
+		IgnoreGrassFailureTime = 60,
+		GrassToolName = "cortador de grama", -- строчные буквы
+		WarningInterval = 10,
+		GrassRange = 6,         -- используется, если радиус активации подсказки равен 0
 	}
 
-	local modulo = { ativo = false, modo = nil, estado = "", aoMudar = nil }
-	local sessao = 0
-	local conexoes = {}
+	local module = { active = false, mode = nil, state = "", onChange = nil }
+	local session = 0
+	local connections = {}
 	local ignorados = setmetatable({}, { __mode = "k" })
-	local duracaoOriginal = setmetatable({}, { __mode = "k" }) -- HoldDuration before zeroing
-	local falhasGrama = setmetatable({}, { __mode = "k" })
-	local acelerado, velocidadeNormal
-	local ultimoAviso = 0
+	local originalDuration = setmetatable({}, { __mode = "k" }) -- значение HoldDuration до обнуления
+	local grassFailures = setmetatable({}, { __mode = "k" })
+	local speedBoostedHumanoid, normalSpeed
+	local lastWarning = 0
 
-	local function avisar(estado)
-		if modulo.estado == estado then return end
-		modulo.estado = estado
-		if modulo.aoMudar then modulo.aoMudar() end
+	local function setStatus(state)
+		if module.state == state then return end
+		module.state = state
+		if module.onChange then module.onChange() end
 	end
 
-	local function restaurarVelocidade()
-		if acelerado then
-			acelerado.WalkSpeed = velocidadeNormal
-			acelerado = nil
+	local function restoreSpeed()
+		if speedBoostedHumanoid then
+			speedBoostedHumanoid.WalkSpeed = normalSpeed
+			speedBoostedHumanoid = nil
 		end
 	end
 
-	local function obterPersonagem()
-		local char = lp.Character
-		if not char then return nil end
-		local hum = char:FindFirstChildOfClass("Humanoid")
-		local root = char:FindFirstChild("HumanoidRootPart")
-		if not (hum and root and hum.Health > 0) then return nil end
-		return char, hum, root
+	local function getCharacter()
+		local character = localPlayer.Character
+		if not character then return nil end
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		local root = character:FindFirstChild("HumanoidRootPart")
+		if not (humanoid and root and humanoid.Health > 0) then return nil end
+		return character, humanoid, root
 	end
 
-	local function contemLixo(recipiente)
-		if not recipiente then return false end
-		for _, item in ipairs(recipiente:GetChildren()) do
-			if item:IsA("Tool") and item.Name:lower() == CONFIG.NomeDaTool then
+	local function containsTrash(container)
+		if not container then return false end
+		for _, item in ipairs(container:GetChildren()) do
+			if item:IsA("Tool") and item.Name:lower() == CONFIG.TrashToolName then
 				return true
 			end
 		end
 		return false
 	end
 
-	local function temLixo()
-		return contemLixo(lp.Character) or contemLixo(lp:FindFirstChildOfClass("Backpack"))
+	local function hasTrash()
+		return containsTrash(localPlayer.Character) or containsTrash(localPlayer:FindFirstChildOfClass("Backpack"))
 	end
 
-	local function instantaneo(item)
+	local function makeInstant(item)
 		if item:IsA("ProximityPrompt") then
-			if duracaoOriginal[item] == nil then duracaoOriginal[item] = item.HoldDuration end
+			if originalDuration[item] == nil then originalDuration[item] = item.HoldDuration end
 			item.HoldDuration = 0
 		end
 	end
 
-	local function alcanceGrama(prompt)
+	local function getGrassRange(prompt)
 		local alcance = prompt.MaxActivationDistance
-		return alcance >= 1 and alcance or CONFIG.AlcanceGrama
+		return alcance >= 1 and alcance or CONFIG.GrassRange
 	end
 
-	local function posicaoDoPrompt(prompt)
-		local pai = prompt.Parent
-		if not pai then return nil end
-		if pai:IsA("Attachment") then return pai.WorldPosition end
-		if pai:IsA("BasePart") then return pai.Position end
-		if pai:IsA("Model") then return pai:GetPivot().Position end
-		local parte = pai:FindFirstChildWhichIsA("BasePart", true)
-		return parte and parte.Position
+	local function getPromptPosition(prompt)
+		local parent = prompt.Parent
+		if not parent then return nil end
+		if parent:IsA("Attachment") then return parent.WorldPosition end
+		if parent:IsA("BasePart") then return parent.Position end
+		if parent:IsA("Model") then return parent:GetPivot().Position end
+		local part = parent:FindFirstChildWhichIsA("BasePart", true)
+		return part and part.Position
 	end
 
-	-- the object is the folder child holding the prompt; in groups, the prompt's parent
-	local function objetoDoPrompt(prompt, pasta)
-		local topo = prompt
-		while topo.Parent and topo.Parent ~= pasta do
-			topo = topo.Parent
+	-- объект — это дочерний элемент папки, содержащий подсказку; в группах используется родитель подсказки
+	local function getPromptObject(prompt, folder)
+		local top = prompt
+		while top.Parent and top.Parent ~= folder do
+			top = top.Parent
 		end
-		local quantos = 0
-		for _, item in ipairs(topo:GetDescendants()) do
+		local count = 0
+		for _, item in ipairs(top:GetDescendants()) do
 			if item:IsA("ProximityPrompt") then
-				quantos += 1
-				if quantos > 1 then break end
+				count += 1
+				if count > 1 then break end
 			end
 		end
-		if quantos <= 1 then return topo end
-		local pai = prompt.Parent
-		return pai:IsA("Attachment") and pai.Parent or pai
+		if count <= 1 then return top end
+		local parent = prompt.Parent
+		return parent:IsA("Attachment") and parent.Parent or parent
 	end
 
-	local function visivel(objeto)
-		if objeto:IsA("BasePart") and objeto.Transparency < 1 then return true end
-		for _, item in ipairs(objeto:GetDescendants()) do
+	local function isVisible(object)
+		if object:IsA("BasePart") and object.Transparency < 1 then return true end
+		for _, item in ipairs(object:GetDescendants()) do
 			if item:IsA("BasePart") and item.Transparency < 1 then return true end
 		end
 		return false
 	end
 
-	-- picked = left the folder or became invisible
-	local function foiPego(prompt, objeto, pasta)
-		return not prompt:IsDescendantOf(pasta)
-			or not objeto:IsDescendantOf(pasta)
-			or not visivel(objeto)
+	-- подобрано = объект покинул папку или стал невидимым
+	local function wasCollected(prompt, object, folder)
+		return not prompt:IsDescendantOf(folder)
+			or not object:IsDescendantOf(folder)
+			or not isVisible(object)
 	end
 
-	local function maisProximo(pasta, soVisiveis)
-		local _, _, root = obterPersonagem()
+	local function getClosestPrompt(folder, visibleOnly)
+		local _, _, root = getCharacter()
 		if not root then return nil end
-		local origem, agora = root.Position, os.clock()
-		local melhor, menor = nil, math.huge
-		for _, prompt in ipairs(pasta:GetDescendants()) do
-			if prompt:IsA("ProximityPrompt") and prompt.Enabled and (ignorados[prompt] or 0) <= agora then
-				local posicao = posicaoDoPrompt(prompt)
-				if posicao then
-					local distancia = (posicao - origem).Magnitude
-					-- visibility check is expensive: only for possible winners
-					if distancia < menor
-						and (not soVisiveis or visivel(objetoDoPrompt(prompt, pasta))) then
-						melhor, menor = prompt, distancia
+		local origin, now = root.Position, os.clock()
+		local best, shortestDistance = nil, math.huge
+		for _, prompt in ipairs(folder:GetDescendants()) do
+			if prompt:IsA("ProximityPrompt") and prompt.Enabled and (ignorados[prompt] or 0) <= now then
+				local position = getPromptPosition(prompt)
+				if position then
+					local distance = (position - origin).Magnitude
+					-- проверка видимости затратна, поэтому выполняется только для потенциально ближайших объектов
+					if distance < shortestDistance
+						and (not visibleOnly or isVisible(getPromptObject(prompt, folder))) then
+						best, shortestDistance = prompt, distance
 					end
 				end
 			end
 		end
-		return melhor
+		return best
 	end
 
-	local function distanciaPlana(a, b)
+	local function flatDistance(a, b)
 		return Vector2.new(a.X - b.X, a.Z - b.Z).Magnitude
 	end
 
-	local function parametrosRaio()
+	local function getRaycastParams()
 		local params = RaycastParams.new()
 		params.FilterType = Enum.RaycastFilterType.Exclude
 		params.RespectCanCollide = true
 		params.IgnoreWater = true
-		local excluir = {}
-		for _, jogador in ipairs(Players:GetPlayers()) do
-			if jogador.Character then table.insert(excluir, jogador.Character) end
+		local excluded = {}
+		for _, player in ipairs(Players:GetPlayers()) do
+			if player.Character then table.insert(excluded, player.Character) end
 		end
-		params.FilterDescendantsInstances = excluir
+		params.FilterDescendantsInstances = excluded
 		return params
 	end
 
-	local function alturaDoPulo(hum)
-		if hum.UseJumpPower then
-			return hum.JumpPower ^ 2 / (2 * workspace.Gravity)
+	local function getJumpHeight(humanoid)
+		if humanoid.UseJumpPower then
+			return humanoid.JumpPower ^ 2 / (2 * workspace.Gravity)
 		end
-		return hum.JumpHeight
+		return humanoid.JumpHeight
 	end
 
-	local function alturaDosPes(hum, root)
-		local pernas = hum.RigType == Enum.HumanoidRigType.R6 and 2 or hum.HipHeight
-		return root.Position.Y - root.Size.Y / 2 - pernas
+	local function getFootHeight(humanoid, root)
+		local legs = humanoid.RigType == Enum.HumanoidRigType.R6 and 2 or humanoid.HipHeight
+		return root.Position.Y - root.Size.Y / 2 - legs
 	end
 
-	local function devePular(hum, root, direcao, params)
-		if hum.FloorMaterial == Enum.Material.Air then return false end
-		local plano = direcao * Vector3.new(1, 0, 1)
-		if plano.Magnitude < 0.5 then return false end
-		local frente = plano.Unit * math.min(CONFIG.DistanciaPulo, plano.Magnitude)
-		local base = Vector3.new(root.Position.X, alturaDosPes(hum, root), root.Position.Z)
+	local function shouldJump(humanoid, root, direction, params)
+		if humanoid.FloorMaterial == Enum.Material.Air then return false end
+		local horizontal = direction * Vector3.new(1, 0, 1)
+		if horizontal.Magnitude < 0.5 then return false end
+		local forward = horizontal.Unit * math.min(CONFIG.JumpDistance, horizontal.Magnitude)
+		local base = Vector3.new(root.Position.X, getFootHeight(humanoid, root), root.Position.Z)
 
-		local baixo = workspace:Raycast(base + Vector3.yAxis * 0.6, frente, params)
-		if not baixo or baixo.Normal.Y > 0.6 then return false end -- clear or ramp
-		local alto = base + Vector3.yAxis * (alturaDoPulo(hum) - 0.3)
-		return workspace:Raycast(alto, frente, params) == nil
+		local lowerHit = workspace:Raycast(base + Vector3.yAxis * 0.6, forward, params)
+		if not lowerHit or lowerHit.Normal.Y > 0.6 then return false end -- свободный путь или подъём
+		local upperOrigin = base + Vector3.yAxis * (getJumpHeight(humanoid) - 0.3)
+		return workspace:Raycast(upperOrigin, forward, params) == nil
 	end
 
-	-- does the straight line have solid ground and only jumpable obstacles?
-	local function rotaDireta(hum, root, alvo, chegada, params)
-		local plano = (alvo - root.Position) * Vector3.new(1, 0, 1)
-		local total = plano.Magnitude - chegada * 0.6
-		if total <= 0 then return true end
-		local direcao = plano.Unit
-		local pulo = alturaDoPulo(hum) - 0.3
-		local chao = alturaDosPes(hum, root)
-		local posicao = Vector3.new(root.Position.X, chao, root.Position.Z)
+	-- есть ли на прямом пути твёрдая поверхность и только препятствия, которые можно перепрыгнуть?
+	local function hasDirectRoute(humanoid, root, target, arrivalDistance, params)
+		local horizontal = (target - root.Position) * Vector3.new(1, 0, 1)
+		local totalDistance = horizontal.Magnitude - arrivalDistance * 0.6
+		if totalDistance <= 0 then return true end
+		local direction = horizontal.Unit
+		local jumpHeight = getJumpHeight(humanoid) - 0.3
+		local groundY = getFootHeight(humanoid, root)
+		local position = Vector3.new(root.Position.X, groundY, root.Position.Z)
 
-		local andado = 0
-		while andado < total do
-			local passo = math.min(CONFIG.PassoAnalise, total - andado)
-			andado += passo
-			local origem = Vector3.new(posicao.X, chao + pulo, posicao.Z)
-			if workspace:Raycast(origem, direcao * passo, params) then return false end -- too high
-			local abaixo = workspace:Raycast(origem + direcao * passo,
-				Vector3.new(0, -(pulo + CONFIG.QuedaMaxima), 0), params)
-			if not abaixo then return false end -- hole
-			chao = abaixo.Position.Y
-			posicao += direcao * passo
+		local traveled = 0
+		while traveled < totalDistance do
+			local step = math.min(CONFIG.AnalysisStep, totalDistance - traveled)
+			traveled += step
+			local origin = Vector3.new(position.X, groundY + jumpHeight, position.Z)
+			if workspace:Raycast(origin, direction * step, params) then return false end -- препятствие слишком высокое
+			local groundHit = workspace:Raycast(origin + direction * step,
+				Vector3.new(0, -(jumpHeight + CONFIG.MaxDrop), 0), params)
+			if not groundHit then return false end -- яма
+			groundY = groundHit.Position.Y
+			position += direction * step
 		end
-		return math.abs(chao - alvo.Y) <= chegada
+		return math.abs(groundY - target.Y) <= arrivalDistance
 	end
 
-	local function vigiaTravamento(root)
-		local posicao, momento = root.Position, os.clock()
+	local function createStuckWatcher(root)
+		local position, timestamp = root.Position, os.clock()
 		return function()
-			if (root.Position - posicao).Magnitude > 1 then
-				posicao, momento = root.Position, os.clock()
+			if (root.Position - position).Magnitude > 1 then
+				position, timestamp = root.Position, os.clock()
 				return false
 			end
-			return os.clock() - momento > CONFIG.StuckTime
+			return os.clock() - timestamp > CONFIG.StuckTime
 		end
 	end
 
-	local function vigiaPulo(hum, root, params)
-		local proximo = 0
-		return function(destino)
-			local agora = os.clock()
-			if agora < proximo then return end
-			proximo = agora + CONFIG.IntervaloPulo
-			if devePular(hum, root, destino - root.Position, params) then
-				hum.Jump = true
+	local function createJumpWatcher(humanoid, root, params)
+		local nextAllowed = 0
+		return function(destination)
+			local now = os.clock()
+			if now < nextAllowed then return end
+			nextAllowed = now + CONFIG.JumpInterval
+			if shouldJump(humanoid, root, destination - root.Position, params) then
+				humanoid.Jump = true
 			end
 		end
 	end
 
-	-- straight line shortcut; pathfinding takes over if stuck
-	local function andarDireto(prompt, hum, root, alvo, chegada, params, vivo, limite)
-		local travado = vigiaTravamento(root)
-		local pular = vigiaPulo(hum, root, params)
-		local ultimoMove = 0
-		while vivo() and os.clock() < limite do
-			if not prompt.Parent or not root.Parent or hum.Health <= 0 then return false end
-			if (root.Position - alvo).Magnitude <= chegada then return true end
+	-- движение по прямой; поиск пути включается, если персонаж застрял
+	local function walkDirectly(prompt, humanoid, root, target, arrivalDistance, params, isAlive, deadline)
+		local travado = createStuckWatcher(root)
+		local tryJump = createJumpWatcher(humanoid, root, params)
+		local lastMove = 0
+		while isAlive() and os.clock() < deadline do
+			if not prompt.Parent or not root.Parent or humanoid.Health <= 0 then return false end
+			if (root.Position - target).Magnitude <= arrivalDistance then return true end
 
-			local agora = os.clock()
-			if agora - ultimoMove >= 1 then
-				ultimoMove = agora
-				hum:MoveTo(alvo)
+			local now = os.clock()
+			if now - lastMove >= 1 then
+				lastMove = now
+				humanoid:MoveTo(target)
 			end
-			pular(alvo)
+			tryJump(target)
 			if travado() then return false end
 			task.wait()
 		end
 		return false
 	end
 
-	local function andarAte(prompt, hum, root, vivo, insistir, alvoFixo, alcanceFixo)
-		local alvo = alvoFixo or posicaoDoPrompt(prompt)
-		if not alvo then return false end
+	local function moveToPrompt(prompt, humanoid, root, isAlive, insistir, alvoFixo, alcanceFixo)
+		local target = alvoFixo or getPromptPosition(prompt)
+		if not target then return false end
 
-		local alcance = alcanceFixo or (insistir and alcanceGrama(prompt)) or prompt.MaxActivationDistance
-		local chegada = math.max(alcance - CONFIG.ArriveMargin, 1)
-		local desvio = (root.Position - alvo) * Vector3.new(1, 0, 1)
-		local lado = desvio.Magnitude > 0.01 and desvio.Unit or Vector3.xAxis
-		local destino = alvo + lado * math.min(alcance * 0.6, desvio.Magnitude)
-		local limite = os.clock() + CONFIG.TripTimeout
-		local params = parametrosRaio()
+		local alcance = alcanceFixo or (insistir and getGrassRange(prompt)) or prompt.MaxActivationDistance
+		local arrivalDistance = math.max(alcance - CONFIG.ArriveMargin, 1)
+		local offset = (root.Position - target) * Vector3.new(1, 0, 1)
+		local side = offset.Magnitude > 0.01 and offset.Unit or Vector3.xAxis
+		local destination = target + side * math.min(alcance * 0.6, offset.Magnitude)
+		local deadline = os.clock() + CONFIG.TripTimeout
+		local params = getRaycastParams()
 
-		if rotaDireta(hum, root, alvo, chegada, params)
-			and andarDireto(prompt, hum, root, alvo, chegada, params, vivo, limite) then
+		if hasDirectRoute(humanoid, root, target, arrivalDistance, params)
+			and walkDirectly(prompt, humanoid, root, target, arrivalDistance, params, isAlive, deadline) then
 			return true
 		end
 
-		local caminho = PathfindingService:CreatePath({
+		local path = PathfindingService:CreatePath({
 			AgentRadius = 2, AgentHeight = 5, AgentCanJump = true, WaypointSpacing = 4,
 		})
 
 		for _ = 1, CONFIG.MaxRepaths do
-			if not vivo() or os.clock() >= limite then return false end
-			if (root.Position - alvo).Magnitude <= chegada then return true end
+			if not isAlive() or os.clock() >= deadline then return false end
+			if (root.Position - target).Magnitude <= arrivalDistance then return true end
 
-			local ok = pcall(caminho.ComputeAsync, caminho, root.Position, destino)
-			if not vivo() then return false end
-			if not ok or caminho.Status ~= Enum.PathStatus.Success then
+			local success = pcall(path.ComputeAsync, path, root.Position, destination)
+			if not isAlive() then return false end
+			if not success or path.Status ~= Enum.PathStatus.Success then
 				task.wait(0.3)
 				continue
 			end
 
-			local pontos = caminho:GetWaypoints()
-			local indice, indiceAtual, ultimoMove = 2, 0, 0
-			local bloqueado = false
-			local conexaoBloqueio = caminho.Blocked:Connect(function(i)
-				if i >= indice then bloqueado = true end
+			local waypoints = path:GetWaypoints()
+			local index, currentIndex, lastMove = 2, 0, 0
+			local blocked = false
+			local blockedConnection = path.Blocked:Connect(function(i)
+				if i >= index then blocked = true end
 			end)
-			local travado = vigiaTravamento(root)
-			local pular = vigiaPulo(hum, root, params)
-			local resultado
+			local travado = createStuckWatcher(root)
+			local tryJump = createJumpWatcher(humanoid, root, params)
+			local result
 
-			while vivo() and not bloqueado and os.clock() < limite do
-				if not prompt.Parent or not root.Parent or hum.Health <= 0 then
-					resultado = false
+			while isAlive() and not blocked and os.clock() < deadline do
+				if not prompt.Parent or not root.Parent or humanoid.Health <= 0 then
+					result = false
 					break
 				end
-				if (root.Position - alvo).Magnitude <= chegada then
-					resultado = true
+				if (root.Position - target).Magnitude <= arrivalDistance then
+					result = true
 					break
 				end
 
-				local ponto = pontos[indice]
-				while ponto and distanciaPlana(root.Position, ponto.Position) <= CONFIG.WaypointReach do
-					indice += 1
-					ponto = pontos[indice]
+				local waypoint = waypoints[index]
+				while waypoint and flatDistance(root.Position, waypoint.Position) <= CONFIG.WaypointReach do
+					index += 1
+					waypoint = waypoints[index]
 				end
-				local proximo = ponto and ponto.Position or alvo
+				local nextAllowed = waypoint and waypoint.Position or target
 
-				local agora = os.clock()
-				if indice ~= indiceAtual or agora - ultimoMove >= 1 then
-					if indice ~= indiceAtual and ponto and ponto.Action == Enum.PathWaypointAction.Jump then
-						hum.Jump = true
+				local now = os.clock()
+				if index ~= currentIndex or now - lastMove >= 1 then
+					if index ~= currentIndex and waypoint and waypoint.Action == Enum.PathWaypointAction.Jump then
+						humanoid.Jump = true
 					end
-					indiceAtual, ultimoMove = indice, agora
-					hum:MoveTo(proximo)
+					currentIndex, lastMove = index, now
+					humanoid:MoveTo(nextAllowed)
 				end
-				pular(proximo)
+				tryJump(nextAllowed)
 
 				if travado() then
-					hum.Jump = true
+					humanoid.Jump = true
 					break
 				end
 				task.wait()
 			end
 
-			conexaoBloqueio:Disconnect()
-			if resultado ~= nil then return resultado end
+			blockedConnection:Disconnect()
+			if result ~= nil then return result end
 		end
-		if insistir and vivo() then
-			warn("[Grass] pathfinding failed (" .. caminho.Status.Name .. "), walking in a straight line")
-			return andarDireto(prompt, hum, root, alvo, chegada, params, vivo, os.clock() + 8)
+		if insistir and isAlive() then
+			warn("[Grass] pathfinding failed (" .. path.Status.Name .. "), walking in a straight line")
+			return walkDirectly(prompt, humanoid, root, target, arrivalDistance, params, isAlive, os.clock() + 8)
 		end
 		return false
 	end
 
-	-- true: done | false: give up on this target | nil: out of range, walk again
-	local function repetirPrompt(prompt, vivo, rotulo, concluiu)
-		local tentativas, desativadoDesde = 0, nil
-		while vivo() do
-			local feito = concluiu(tentativas)
-			if feito ~= nil then return feito end
-			local _, _, root = obterPersonagem()
-			local posicao = posicaoDoPrompt(prompt)
-			if not (root and posicao) then return false end
-			if (root.Position - posicao).Magnitude > prompt.MaxActivationDistance then return nil end
+	-- true: выполнено | false: отказаться от цели | nil: вне радиуса, подойти снова
+	local function repeatPrompt(prompt, isAlive, label, isComplete)
+		local attempts, disabledSince = 0, nil
+		while isAlive() do
+			local done = isComplete(attempts)
+			if done ~= nil then return done end
+			local _, _, root = getCharacter()
+			local position = getPromptPosition(prompt)
+			if not (root and position) then return false end
+			if (root.Position - position).Magnitude > prompt.MaxActivationDistance then return nil end
 
 			if prompt.Enabled then
-				desativadoDesde = nil
-				tentativas += 1
-				avisar(rotulo .. " " .. tentativas .. "x")
+				disabledSince = nil
+				attempts += 1
+				setStatus(label .. " " .. attempts .. "x")
 				fireproximityprompt(prompt)
 			else
-				desativadoDesde = desativadoDesde or os.clock()
-				if os.clock() - desativadoDesde > CONFIG.LimiteDesativado then return false end
+				disabledSince = disabledSince or os.clock()
+				if os.clock() - disabledSince > CONFIG.DisabledTimeout then return false end
 			end
-			task.wait(CONFIG.IntervaloTentativa)
+			task.wait(CONFIG.AttemptInterval)
 		end
 		return false
 	end
 
-	local function coletar(prompt, pasta, vivo, acao)
-		if not prompt:IsDescendantOf(pasta) then return false end
-		local objeto = objetoDoPrompt(prompt, pasta)
-		return repetirPrompt(prompt, vivo, acao, function(tentativas)
-			if acao == "coletando" and temLixo() then return true end
-			if foiPego(prompt, objeto, pasta) then
-				-- gone before the first try means another player took it
-				return tentativas > 0
+	local function collect(prompt, folder, isAlive, action)
+		if not prompt:IsDescendantOf(folder) then return false end
+		local object = getPromptObject(prompt, folder)
+		return repeatPrompt(prompt, isAlive, action, function(attempts)
+			if action == "coletando" and hasTrash() then return true end
+			if wasCollected(prompt, object, folder) then
+				-- если объект исчез до первой попытки, значит его забрал другой игрок
+				return attempts > 0
 			end
 			return nil
 		end)
 	end
 
-	local function entregar(prompt, vivo)
-		return repetirPrompt(prompt, vivo, "entregando", function()
-			if not temLixo() then return true end
+	local function deliver(prompt, isAlive)
+		return repeatPrompt(prompt, isAlive, "entregando", function()
+			if not hasTrash() then return true end
 			return nil
 		end)
 	end
 
-	local function marcadaComoCortada(instancia)
-		for nome, valor in pairs(instancia:GetAttributes()) do
-			local n = nome:lower()
-			if valor == true and (n:find("cortad") or n == "cut" or n == "iscut") then
+	local function isMarkedAsCut(instance)
+		for name, value in pairs(instance:GetAttributes()) do
+			local n = name:lower()
+			if value == true and (n:find("cortad") or n == "cut" or n == "iscut") then
 				return true
 			end
 		end
 		return false
 	end
 
-	-- part state before cutting, compared afterwards
-	local function fotografar(objeto)
-		local foto = {}
-		local function guardar(item)
+	-- состояние деталей до стрижки для последующего сравнения
+	local function captureSnapshot(object)
+		local snapshot = {}
+		local function store(item)
 			if item:IsA("BasePart") then
-				foto[item] = {
+				snapshot[item] = {
 					transparencia = item.Transparency,
 					volume = item.Size.X * item.Size.Y * item.Size.Z,
-					altura = item.Position.Y,
+					height = item.Position.Y,
 				}
 			end
 		end
-		guardar(objeto)
-		for _, item in ipairs(objeto:GetDescendants()) do guardar(item) end
-		return foto
+		store(object)
+		for _, item in ipairs(object:GetDescendants()) do store(item) end
+		return snapshot
 	end
 
-	local function gramaMudou(prompt, objeto, pasta, foto)
-		if not prompt:IsDescendantOf(pasta) or not objeto:IsDescendantOf(pasta) then
+	local function grassChanged(prompt, object, folder, snapshot)
+		if not prompt:IsDescendantOf(folder) or not object:IsDescendantOf(folder) then
 			return true
 		end
-		if marcadaComoCortada(prompt) or marcadaComoCortada(objeto) then return true end
-		for parte, antes in pairs(foto) do
-			if not parte:IsDescendantOf(pasta)
-				or parte.Transparency - antes.transparencia >= 0.3
-				or parte.Size.X * parte.Size.Y * parte.Size.Z < antes.volume * 0.8
-				or antes.altura - parte.Position.Y > 1 then
+		if isMarkedAsCut(prompt) or isMarkedAsCut(object) then return true end
+		for part, before in pairs(snapshot) do
+			if not part:IsDescendantOf(folder)
+				or part.Transparency - before.transparencia >= 0.3
+				or part.Size.X * part.Size.Y * part.Size.Z < before.volume * 0.8
+				or before.height - part.Position.Y > 1 then
 				return true
 			end
 		end
 		return false
 	end
 
-	-- odd attempt: fireproximityprompt | even (or on failure): hold the prompt
-	local function acionarGrama(prompt, tentativa)
-		if tentativa % 2 == 1 then
-			local ok, erro = pcall(fireproximityprompt, prompt)
-			if ok then return end
-			warn("[Grass] fireproximityprompt failed:", erro)
+	-- нечётная попытка: fireproximityprompt | чётная (или при ошибке): удерживать подсказку
+	local function activateGrass(prompt, attempt)
+		if attempt % 2 == 1 then
+			local success, error = pcall(fireproximityprompt, prompt)
+			if success then return end
+			warn("[Grass] fireproximityprompt failed:", error)
 		end
-		local duracao = duracaoOriginal[prompt] or 0
-		local ok, erro = pcall(function()
-			prompt.HoldDuration = duracao
+		local duration = originalDuration[prompt] or 0
+		local success, error = pcall(function()
+			prompt.HoldDuration = duration
 			prompt:InputHoldBegin()
-			task.wait(duracao + 0.15)
+			task.wait(duration + 0.15)
 			prompt:InputHoldEnd()
 		end)
 		pcall(function() prompt.HoldDuration = 0 end)
-		if not ok then warn("[Grass] could not hold the prompt:", erro) end
+		if not success then warn("[Grass] could not hold the prompt:", error) end
 	end
 
-	local function acharCortador(recipiente)
-		if not recipiente then return nil end
-		for _, item in ipairs(recipiente:GetChildren()) do
-			if item:IsA("Tool") and item.Name:lower():find(CONFIG.ToolGrama, 1, true) then
+	local function findMower(container)
+		if not container then return nil end
+		for _, item in ipairs(container:GetChildren()) do
+			if item:IsA("Tool") and item.Name:lower():find(CONFIG.GrassToolName, 1, true) then
 				return item
 			end
 		end
 		return nil
 	end
 
-	local function equiparCortador()
-		local char, hum = obterPersonagem()
-		if not char then return nil end
-		local tool = acharCortador(char)
+	local function equipMower()
+		local character, humanoid = getCharacter()
+		if not character then return nil end
+		local tool = findMower(character)
 		if tool then return tool end
-		tool = acharCortador(lp:FindFirstChildOfClass("Backpack"))
+		tool = findMower(localPlayer:FindFirstChildOfClass("Backpack"))
 		if tool then
-			hum:EquipTool(tool)
-			task.wait(0.3) -- give the game time to enable the prompts
+			humanoid:EquipTool(tool)
+			task.wait(0.3) -- дать игре время включить подсказки
 		end
 		return tool
 	end
 
-	-- true: cut | false: give up on this grass | nil: out of range
-	local function cortar(prompt, pasta, vivo)
-		if not prompt:IsDescendantOf(pasta) then return false end
-		local objeto = objetoDoPrompt(prompt, pasta)
-		local foto = fotografar(objeto)
+	-- true: скошено | false: отказаться от этого участка | nil: вне радиуса
+	local function cutGrass(prompt, folder, isAlive)
+		if not prompt:IsDescendantOf(folder) then return false end
+		local object = getPromptObject(prompt, folder)
+		local snapshot = captureSnapshot(object)
 
-		for tentativa = 1, CONFIG.TentativasGrama do
-			if not vivo() then return false end
-			if tentativa > 1 and gramaMudou(prompt, objeto, pasta, foto) then return true end
+		for attempt = 1, CONFIG.GrassAttempts do
+			if not isAlive() then return false end
+			if attempt > 1 and grassChanged(prompt, object, folder, snapshot) then return true end
 
-			local _, _, root = obterPersonagem()
-			local posicao = posicaoDoPrompt(prompt)
-			if not (root and posicao) then return false end
-			if (root.Position - posicao).Magnitude > alcanceGrama(prompt) then return nil end
-			-- disabled before any try means another player is using it
-			if not prompt.Enabled then return tentativa > 1 end
+			local _, _, root = getCharacter()
+			local position = getPromptPosition(prompt)
+			if not (root and position) then return false end
+			if (root.Position - position).Magnitude > getGrassRange(prompt) then return nil end
+			-- если отключено до первой попытки, значит другой игрок уже использует объект
+			if not prompt.Enabled then return attempt > 1 end
 
-			avisar("cortando " .. tentativa .. "x")
-			local tool = equiparCortador()
-			if not vivo() then return false end
-			-- widen the range only during the activation, then restore it
+			setStatus("cortando " .. attempt .. "x")
+			local tool = equipMower()
+			if not isAlive() then return false end
+			-- увеличить радиус только на время активации, затем восстановить
 			local alcanceAntes = prompt.MaxActivationDistance
-			prompt.MaxActivationDistance = alcanceGrama(prompt)
+			prompt.MaxActivationDistance = getGrassRange(prompt)
 			task.wait()
-			acionarGrama(prompt, tentativa)
+			activateGrass(prompt, attempt)
 			prompt.MaxActivationDistance = alcanceAntes
 			if tool then pcall(tool.Activate, tool) end
 
-			local inicio, desativadoDesde = os.clock(), nil
-			while vivo() do
-				if gramaMudou(prompt, objeto, pasta, foto) then return true end
-				local agora = os.clock()
+			local inicio, disabledSince = os.clock(), nil
+			while isAlive() do
+				if grassChanged(prompt, object, folder, snapshot) then return true end
+				local now = os.clock()
 				if prompt.Enabled then
-					desativadoDesde = nil
-					if agora - inicio >= CONFIG.EsperaCorte then break end
+					disabledSince = nil
+					if now - inicio >= CONFIG.CutWaitTime then break end
 				else
-					desativadoDesde = desativadoDesde or agora
-					if agora - desativadoDesde >= CONFIG.DesativadoCorte then return true end
-					-- cap for a prompt that keeps flickering
-					if agora - inicio >= CONFIG.EsperaCorte + CONFIG.DesativadoCorte then break end
+					disabledSince = disabledSince or now
+					if now - disabledSince >= CONFIG.CutDisabledTime then return true end
+					-- ограничение для подсказки, которая постоянно переключается
+					if now - inicio >= CONFIG.CutWaitTime + CONFIG.CutDisabledTime then break end
 				end
 				task.wait(0.1)
 			end
 		end
 
-		if vivo() then
+		if isAlive() then
 			warn("[Grass] cut not confirmed:", prompt:GetFullName())
 		end
 		return false
 	end
 
-	-- with "pasta" confirms pickup or cut; without it (trash bin) confirms delivery
-	local function interagir(prompt, vivo, pasta, acao)
-		local _, hum, root = obterPersonagem()
+	-- при наличии "folder" подтверждается подбор или стрижка; без него (мусорный бак) подтверждается сдача
+	local function interact(prompt, isAlive, folder, action)
+		local _, humanoid, root = getCharacter()
 		if not root then return false end
 
-		acelerado, velocidadeNormal = hum, hum.WalkSpeed
-		local base = velocidadeNormal
-		local grama = acao == "cortando"
-		if grama then
-			local posicao = posicaoDoPrompt(prompt)
+		speedBoostedHumanoid, normalSpeed = humanoid, humanoid.WalkSpeed
+		local base = normalSpeed
+		local grass = action == "cortando"
+		if grass then
+			local position = getPromptPosition(prompt)
 			print(string.format("[Grass] distance: %.1f | range: %.1f | speed: %.1f | anchored: %s | sitting: %s",
-				posicao and (posicao - root.Position).Magnitude or -1, prompt.MaxActivationDistance,
-				velocidadeNormal, tostring(root.Anchored), tostring(hum.Sit)))
-			-- some games zero the speed when the tool is equipped
+				position and (position - root.Position).Magnitude or -1, prompt.MaxActivationDistance,
+				normalSpeed, tostring(root.Anchored), tostring(humanoid.Sit)))
+			-- некоторые игры обнуляют скорость при экипировке инструмента
 			if base < 1 then base = game:GetService("StarterPlayer").CharacterWalkSpeed end
 		end
-		hum.WalkSpeed = base * CONFIG.SpeedMultiplier
-		local ok, chegou = pcall(andarAte, prompt, hum, root, vivo, grama)
-		-- if the session ended, parar() already restored the speed
-		if not vivo() then return false end
-		restaurarVelocidade()
+		humanoid.WalkSpeed = base * CONFIG.SpeedMultiplier
+		local success, reached = pcall(moveToPrompt, prompt, humanoid, root, isAlive, grass)
+		-- если сессия завершилась, stop() уже восстановила скорость
+		if not isAlive() then return false end
+		restoreSpeed()
 
-		if not ok then warn("[AutoWork]", chegou) end
-		if grama then print("[Grass] reached the target:", ok and chegou == true) end
-		if ok and chegou then
-			local resultado
-			if acao == "cortando" then
-				resultado = cortar(prompt, pasta, vivo)
-			elseif pasta then
-				resultado = coletar(prompt, pasta, vivo, acao)
+		if not success then warn("[AutoWork]", reached) end
+		if grass then print("[Grass] reached the target:", success and reached == true) end
+		if success and reached then
+			local result
+			if action == "cortando" then
+				result = cutGrass(prompt, folder, isAlive)
+			elseif folder then
+				result = collect(prompt, folder, isAlive, action)
 			else
-				resultado = entregar(prompt, vivo)
+				result = deliver(prompt, isAlive)
 			end
-			if resultado ~= false then return resultado == true end
+			if result ~= false then return result == true end
 		end
-		if vivo() then ignorados[prompt] = os.clock() + CONFIG.IgnoreTime end
+		if isAlive() then ignorados[prompt] = os.clock() + CONFIG.IgnoreTime end
 		return false
 	end
 
-	function modulo.parar()
-		if not modulo.ativo then return end
-		modulo.ativo, modulo.modo = false, nil
-		sessao += 1
-		for _, conexao in ipairs(conexoes) do conexao:Disconnect() end
-		table.clear(conexoes)
-		restaurarVelocidade()
-		local _, hum, root = obterPersonagem()
-		if root then hum:MoveTo(root.Position) end
-		avisar("")
+	function module.parar()
+		if not module.active then return end
+		module.active, module.mode = false, nil
+		session += 1
+		for _, connection in ipairs(connections) do connection:Disconnect() end
+		table.clear(connections)
+		restoreSpeed()
+		local _, humanoid, root = getCharacter()
+		if root then humanoid:MoveTo(root.Position) end
+		setStatus("")
 	end
 
-	local function procurarPasta(...)
-		local pasta = workspace:FindFirstChild("Map")
-		for _, nome in ipairs({ "Sistemas", "Jobs", ... }) do
-			pasta = pasta and pasta:FindFirstChild(nome)
+	local function findFolder(...)
+		local folder = workspace:FindFirstChild("Map")
+		for _, name in ipairs({ "Sistemas", "Jobs", ... }) do
+			folder = folder and folder:FindFirstChild(name)
 		end
-		return pasta
+		return folder
 	end
 
-	-- holding the tool: deliver; otherwise: collect
-	local function cicloLixo(vivo, lixos, lixeiras)
-		local carregando = temLixo()
-		local prompt = maisProximo(carregando and lixeiras or lixos, not carregando)
+	-- если инструмент в руках: сдать; иначе: собрать
+	local function trashCycle(isAlive, trashItems, trashBins)
+		local carrying = hasTrash()
+		local prompt = getClosestPrompt(carrying and trashBins or trashItems, not carrying)
 		if not prompt then
-			avisar("procurando")
+			setStatus("procurando")
 			task.wait(1)
-		elseif carregando then
-			avisar("entregando")
-			interagir(prompt, vivo)
+		elseif carrying then
+			setStatus("entregando")
+			interact(prompt, isAlive)
 		else
-			avisar("coletando")
-			if interagir(prompt, vivo, lixos, "coletando") then
-				local limite = os.clock() + CONFIG.EsperaTool
-				while vivo() and not temLixo() and os.clock() < limite do
+			setStatus("coletando")
+			if interact(prompt, isAlive, trashItems, "coletando") then
+				local deadline = os.clock() + CONFIG.ToolWaitTime
+				while isAlive() and not hasTrash() and os.clock() < deadline do
 					task.wait(0.1)
 				end
 			end
 		end
 	end
 
-	local function diagnosticar(gramas, tool)
-		if os.clock() - ultimoAviso < CONFIG.IntervaloAviso then return end
-		ultimoAviso = os.clock()
-		local total, desativados, invisiveis, pausados = 0, 0, 0, 0
-		for _, prompt in ipairs(gramas:GetDescendants()) do
+	local function diagnose(grassItems, tool)
+		if os.clock() - lastWarning < CONFIG.WarningInterval then return end
+		lastWarning = os.clock()
+		local totalDistance, disabledCount, invisibleCount, pausedCount = 0, 0, 0, 0
+		for _, prompt in ipairs(grassItems:GetDescendants()) do
 			if prompt:IsA("ProximityPrompt") then
-				total += 1
+				totalDistance += 1
 				if not prompt.Enabled then
-					desativados += 1
+					disabledCount += 1
 				elseif (ignorados[prompt] or 0) > os.clock() then
-					pausados += 1
-				elseif not visivel(objetoDoPrompt(prompt, gramas)) then
-					invisiveis += 1
+					pausedCount += 1
+				elseif not isVisible(getPromptObject(prompt, grassItems)) then
+					invisibleCount += 1
 				end
 			end
 		end
 		warn(string.format(
 			"[Grass] nothing to cut | mower: %s | prompts: %d | disabled: %d | invisible: %d | ignored: %d",
-			tool and tool.Name or "not found", total, desativados, invisiveis, pausados))
+			tool and tool.Name or "not found", totalDistance, disabledCount, invisibleCount, pausedCount))
 	end
 
-	local function posicaoDaGrama(objeto)
-		if objeto:IsA("BasePart") then return objeto.Position end
-		if objeto:IsA("Model") then return objeto:GetPivot().Position end
+	local function getGrassPosition(object)
+		if object:IsA("BasePart") then return object.Position end
+		if object:IsA("Model") then return object:GetPivot().Position end
 		return nil
 	end
 
-	local function listarGramas(pasta, lista)
-		for _, item in ipairs(pasta:GetChildren()) do
+	local function listGrass(folder, items)
+		for _, item in ipairs(folder:GetChildren()) do
 			if item:IsA("BasePart") or item:IsA("Model") then
-				table.insert(lista, item)
+				table.insert(items, item)
 			elseif item:IsA("Folder") then
-				listarGramas(item, lista)
+				listGrass(item, items)
 			end
 		end
-		return lista
+		return items
 	end
 
-	-- no prompt: walk onto the grass and activate the mower
-	local function cortarPassando(vivo, gramas, tool)
-		local _, hum, root = obterPersonagem()
+	-- если подсказки нет: подойти к траве и активировать газонокосилку
+	local function cutWhileWalking(isAlive, grassItems, tool)
+		local _, humanoid, root = getCharacter()
 		if not root then task.wait(1) return end
 
-		local lista = listarGramas(gramas, {})
-		local alvoGrama, menor = nil, math.huge
-		for _, objeto in ipairs(lista) do
-			if (ignorados[objeto] or 0) <= os.clock() and visivel(objeto) then
-				local distancia = distanciaPlana(root.Position, posicaoDaGrama(objeto))
-				if distancia < menor then alvoGrama, menor = objeto, distancia end
+		local items = listGrass(grassItems, {})
+		local grassTarget, shortestDistance = nil, math.huge
+		for _, object in ipairs(items) do
+			if (ignorados[object] or 0) <= os.clock() and isVisible(object) then
+				local distance = flatDistance(root.Position, getGrassPosition(object))
+				if distance < shortestDistance then grassTarget, shortestDistance = object, distance end
 			end
 		end
 
-		if not (alvoGrama and tool) then
-			avisar(tool and "procurando" or "sem cortador")
-			if os.clock() - ultimoAviso >= CONFIG.IntervaloAviso then
-				ultimoAviso = os.clock()
+		if not (grassTarget and tool) then
+			setStatus(tool and "procurando" or "sem cortador")
+			if os.clock() - lastWarning >= CONFIG.WarningInterval then
+				lastWarning = os.clock()
 				warn(string.format("[Grass] no target | mower: %s | grass: %d | folder items: %d",
-					tool and tool.Name or "not found", #lista, #gramas:GetChildren()))
+					tool and tool.Name or "not found", #items, #grassItems:GetChildren()))
 			end
 			task.wait(1)
 			return
 		end
 
-		avisar("cortando")
+		setStatus("cortando")
 		print(string.format("[Grass] going to %s (%s), distance %.1f",
-			alvoGrama:GetFullName(), alvoGrama.ClassName, menor))
-		local foto = fotografar(alvoGrama)
-		local posicao = posicaoDaGrama(alvoGrama)
-		local alvo = Vector3.new(posicao.X, root.Position.Y, posicao.Z)
+			grassTarget:GetFullName(), grassTarget.ClassName, shortestDistance))
+		local snapshot = captureSnapshot(grassTarget)
+		local position = getGrassPosition(grassTarget)
+		local target = Vector3.new(position.X, root.Position.Y, position.Z)
 
-		acelerado, velocidadeNormal = hum, hum.WalkSpeed
-		local base = velocidadeNormal
+		speedBoostedHumanoid, normalSpeed = humanoid, humanoid.WalkSpeed
+		local base = normalSpeed
 		if base < 1 then base = game:GetService("StarterPlayer").CharacterWalkSpeed end
-		hum.WalkSpeed = base * CONFIG.SpeedMultiplier
-		local ok, chegou = pcall(andarAte, alvoGrama, hum, root, vivo, true, alvo, 4)
-		if not vivo() then return end
-		restaurarVelocidade()
-		if not ok then warn("[Grass]", chegou) end
+		humanoid.WalkSpeed = base * CONFIG.SpeedMultiplier
+		local success, reached = pcall(moveToPrompt, grassTarget, humanoid, root, isAlive, true, target, 4)
+		if not isAlive() then return end
+		restoreSpeed()
+		if not success then warn("[Grass]", reached) end
 
-		local cortada = false
-		if ok and chegou then
-			local limite = os.clock() + CONFIG.EsperaCorte * 2
-			while vivo() and not cortada and os.clock() < limite do
-				tool = equiparCortador()
+		local cutConfirmed = false
+		if success and reached then
+			local deadline = os.clock() + CONFIG.CutWaitTime * 2
+			while isAlive() and not cutConfirmed and os.clock() < deadline do
+				tool = equipMower()
 				if tool then pcall(tool.Activate, tool) end
 				task.wait(0.4)
-				cortada = gramaMudou(alvoGrama, alvoGrama, gramas, foto)
+				cutConfirmed = grassChanged(grassTarget, grassTarget, grassItems, snapshot)
 			end
 		end
-		if not vivo() then return end
-		print("[Grass] arrived:", ok and chegou == true, "| cut confirmed:", cortada)
-		ignorados[alvoGrama] = os.clock() + (cortada and CONFIG.IgnorarCortada or CONFIG.IgnorarFalhaGrama)
+		if not isAlive() then return end
+		print("[Grass] arrived:", success and reached == true, "| cut confirmed:", cutConfirmed)
+		ignorados[grassTarget] = os.clock() + (cutConfirmed and CONFIG.IgnoreCutTime or CONFIG.IgnoreGrassFailureTime)
 	end
 
-	local function cicloGrama(vivo, gramas)
-		local tool = equiparCortador()
-		if not vivo() then return end
-		if not gramas:FindFirstChildWhichIsA("ProximityPrompt", true) then
-			cortarPassando(vivo, gramas, tool)
+	local function grassCycle(isAlive, grassItems)
+		local tool = equipMower()
+		if not isAlive() then return end
+		if not grassItems:FindFirstChildWhichIsA("ProximityPrompt", true) then
+			cutWhileWalking(isAlive, grassItems, tool)
 			return
 		end
-		local prompt = maisProximo(gramas, true)
+		local prompt = getClosestPrompt(grassItems, true)
 		if not prompt then
-			avisar(tool and "procurando" or "sem cortador")
-			diagnosticar(gramas, tool)
+			setStatus(tool and "procurando" or "sem cortador")
+			diagnose(grassItems, tool)
 			task.wait(1)
 			return
 		end
-		avisar("cortando")
-		if interagir(prompt, vivo, gramas, "cortando") then
-			falhasGrama[prompt] = nil
-			ignorados[prompt] = os.clock() + CONFIG.IgnorarCortada
-			task.wait(CONFIG.EsperaGrama)
-		elseif vivo() then
-			-- definitive failure, or out of range 3 times: skip it for a while
-			falhasGrama[prompt] = (falhasGrama[prompt] or 0) + 1
-			if (ignorados[prompt] or 0) > os.clock() or falhasGrama[prompt] >= 3 then
-				falhasGrama[prompt] = nil
-				ignorados[prompt] = os.clock() + CONFIG.IgnorarFalhaGrama
+		setStatus("cortando")
+		if interact(prompt, isAlive, grassItems, "cortando") then
+			grassFailures[prompt] = nil
+			ignorados[prompt] = os.clock() + CONFIG.IgnoreCutTime
+			task.wait(CONFIG.GrassWaitTime)
+		elseif isAlive() then
+			-- окончательная ошибка или три выхода за радиус: временно пропустить объект
+			grassFailures[prompt] = (grassFailures[prompt] or 0) + 1
+			if (ignorados[prompt] or 0) > os.clock() or grassFailures[prompt] >= 3 then
+				grassFailures[prompt] = nil
+				ignorados[prompt] = os.clock() + CONFIG.IgnoreGrassFailureTime
 			end
 		end
 	end
 
-	-- modo: "lixo" or "grama"; returns false if the folders do not exist
-	function modulo.iniciar(modo)
-		local ciclo, pastaA, pastaB
-		if modo == "lixo" then
-			ciclo = cicloLixo
-			pastaA = procurarPasta("Recolher Lixo", "Lixos")
-			pastaB = procurarPasta("Recolher Lixo", "Lixeiras")
-			if not (pastaA and pastaB) then return false end
+	-- режим: "lixo" или "grass"; возвращает false, если папки не существуют
+	function module.iniciar(mode)
+		local cycle, folderA, folderB
+		if mode == "lixo" then
+			cycle = trashCycle
+			folderA = findFolder("Recolher Lixo", "Lixos")
+			folderB = findFolder("Recolher Lixo", "Lixeiras")
+			if not (folderA and folderB) then return false end
 		else
-			ciclo = cicloGrama
-			pastaA = procurarPasta("Cortar Grama", "Gramas")
-			if not pastaA then return false end
+			cycle = grassCycle
+			folderA = findFolder("Cortar Grama", "Gramas")
+			if not folderA then return false end
 		end
 
-		modulo.parar()
-		modulo.ativo, modulo.modo = true, modo
-		sessao += 1
-		local minha = sessao
-		local function vivo() return minha == sessao end
+		module.parar()
+		module.active, module.mode = true, mode
+		session += 1
+		local mySession = session
+		local function isAlive() return mySession == session end
 
-		for _, pasta in ipairs({ pastaA, pastaB }) do
-			for _, item in ipairs(pasta:GetDescendants()) do instantaneo(item) end
-			table.insert(conexoes, pasta.DescendantAdded:Connect(instantaneo))
+		for _, folder in ipairs({ folderA, folderB }) do
+			for _, item in ipairs(folder:GetDescendants()) do makeInstant(item) end
+			table.insert(connections, folder.DescendantAdded:Connect(makeInstant))
 		end
-		table.insert(conexoes, PromptService.PromptShown:Connect(instantaneo))
+		table.insert(connections, PromptService.PromptShown:Connect(makeInstant))
 
 		task.spawn(function()
-			while vivo() do
-				ciclo(vivo, pastaA, pastaB)
+			while isAlive() do
+				cycle(isAlive, folderA, folderB)
 				task.wait(0.1)
 			end
 		end)
 		return true
 	end
 
-	return modulo
+	return module
 end
 
-return criarAutoTrabalho()
+return createAutoJob()
 end;
 };
 G2L_MODULES[G2L["d"]] = {
@@ -2613,7 +2613,7 @@ local State = {
 }
 
 ---------------------------------------------------------------------
--- UTILITIES
+-- УТИЛИТИ
 ---------------------------------------------------------------------
 local function SafeCall(label, callback, ...)
 	if type(callback) ~= "function" then
@@ -2651,7 +2651,7 @@ local function GetOptionalMethod(object, methodName)
 	return nil
 end
 
--- Calls a method on the Movement class instance (with self), if the instance exists.
+-- Вызывает метод экземпляра класса Movement (с помощью self), если такой экземпляр существует.
 local function CallMovement(methodName, label, ...)
 	local context = State.Context
 	local movement = context and context.GetMovement and context.GetMovement()
@@ -2663,7 +2663,7 @@ local function CallMovement(methodName, label, ...)
 	return SafeCall(label, movement[methodName], movement, ...)
 end
 
--- Calls a method from the Others module (Fullbright / AntiAFK), using self.
+-- Вызывает метод из модуля «Others» (Fullbright / AntiAFK), используя self.
 local function CallOthers(methodName, label, ...)
 	local context = State.Context
 	local others = context and context.Others
@@ -2675,7 +2675,7 @@ local function CallOthers(methodName, label, ...)
 	return SafeCall(label, others[methodName], others, ...)
 end
 
--- Calls a plain function (no self) from the Exercise, Work or Chars module.
+-- Вызывает обычную функцию (без параметра self) из модуля Exercise, Work или Chars.
 local function CallModule(moduleName, functionName, ...)
 	local module = State.Context and State.Context[moduleName]
 
@@ -2687,7 +2687,7 @@ local function CallModule(moduleName, functionName, ...)
 end
 
 ---------------------------------------------------------------------
--- VALIDATION
+-- ВАЛИДАЦИЯ
 ---------------------------------------------------------------------
 local function ValidateDependencies(UI, window, Config)
 	local valid, err
@@ -2710,8 +2710,8 @@ local function ValidateDependencies(UI, window, Config)
 end
 
 ---------------------------------------------------------------------
--- ADAPTER: converts UIBuilder calls into the engine's real API
--- (Tab: CreateToggle / CreateDropdown / CreateSlider / CreateColorpicker / CreateKeybind)
+-- АДАПТЕР: преобразует вызовы UIBuilder в реальный API движка
+-- (Вкладка: CreateToggle / CreateDropdown / CreateSlider / CreateColorpicker / CreateKeybind)
 ---------------------------------------------------------------------
 local function BuildHelpers()
 	local H = {}
@@ -2752,7 +2752,7 @@ local function BuildHelpers()
 end
 
 ---------------------------------------------------------------------
--- TABS
+-- ТАБЫ
 ---------------------------------------------------------------------
 local function CreateOverlayTab(UI, window, Config)
 	local tab = window:CreateTab("ESP")
@@ -2843,15 +2843,15 @@ local function CreateExercisesTab(UI, window, Config)
 	Config.Exercises = Config.Exercises or {}
 	local config = Config.Exercises
 
-	--// Default configuration
+	--// Конфигурация по умолчанию
 	config.Activity  = config.Activity or "Jumping Jacks"
 	config.Interval  = tonumber(config.Interval) or 1.5
 	config.Randomize = config.Randomize == true
-	-- Toggles do not fire on creation, so nothing is running yet
+	-- Переключатели не срабатывают при создании, поэтому пока ничего не запущено
 	config.Enabled   = false
 	config.Paused    = false
 
-	--// Available activities
+	--// Доступные мероприятия
 	local ACTIVITIES = {
 		["Jumping Jacks"] = "Polichinelos",
 		["Push-ups"]      = "Flexões",
@@ -2866,7 +2866,7 @@ local function CreateExercisesTab(UI, window, Config)
 		config.Activity = OPTIONS[1]
 	end
 
-	-- Handles are assigned below; the controller needs them
+	-- Ниже приведены идентификаторы; они необходимы контроллеру
 	local status, enabledToggle, pausedToggle
 	local pendingRestart: thread? = nil
 
@@ -2891,12 +2891,12 @@ local function CreateExercisesTab(UI, window, Config)
 		end
 	end
 
-	--// Resets state and visuals without touching the module
+	--// Сбрасывает состояние и визуальные элементы, не затрагивая модуль
 	local function markStopped()
 		cancelRestart()
 		config.Enabled = false
 		config.Paused  = false
-		-- Handles use dot calls: ":Set" would pass the handle as the value
+		-- Дескрипторы используют вызов с точкой: «:Set» передаст дескриптор в качестве значения
 		enabledToggle.Set(false)
 		pausedToggle.Set(false)
 		refreshStatus()
@@ -2929,7 +2929,7 @@ local function CreateExercisesTab(UI, window, Config)
 		return true
 	end
 
-	-- Only an activity change needs a restart
+	-- Перезапуск требуется только при смене вида деятельности
 	local function scheduleRestart()
 		refreshStatus()
 		if not config.Enabled then
@@ -2987,13 +2987,13 @@ local function CreateExercisesTab(UI, window, Config)
 	end)
 
 	tab:CreateSlider("Interval", "Seconds between reps.", 0.5, 10, config.Interval, function(value)
-		-- The running module reads this from the same table
+		-- Запущенный модуль считывает эту информацию из той же таблицы
 		config.Interval = value
 		refreshStatus()
 	end, 0.1)
 
 	tab:CreateToggle("Randomize Interval (±20%)", config.Randomize, function(value)
-		-- The running module reads this from the same table
+		-- Запущенный модуль считывает эту информацию из той же таблицы
 		config.Randomize = value
 		refreshStatus()
 	end)
@@ -3013,7 +3013,7 @@ local function CreateJobsTab(UI, window, Config)
 	Config.Jobs = Config.Jobs or {}
 	local config = Config.Jobs
 
-	--// The dropdown does not fire on creation, so no job is running yet
+	--// При создании выпадающего списка событие не срабатывает, поэтому задание пока не запущено
 	config.Job = "None"
 
 	local MODES = {
@@ -3032,7 +3032,7 @@ local function CreateJobsTab(UI, window, Config)
 	end
 
 	local function start(job)
-		-- Stop conflicting modules and let the Exercises tab update itself
+		-- Прекратите конфликт модулей и позвольте вкладке «Упражнения» обновляться самостоятельно
 		CallModule("Exercise", "Stop")
 		window.State:Set("activity", "Job")
 
@@ -3104,7 +3104,7 @@ local function CreateCharsTab(UI, window, Config)
 
 	status = tab:CreateParagraph("Selection", "")
 
-	-- Selecting only marks the name; sending is explicit and repeatable
+	-- Выбор означает лишь выделение названия; отправка осуществляется явно и может повторяться
 	local sendButton = tab:CreateButton("Send Command", "Sends it in chat.", function()
 		if config.Selected == "Select..." then
 			notify(window, "Warning", "No character selected")
@@ -3151,17 +3151,19 @@ local function CreateSettingsTab(UI, window, Config)
 	Config.Settings = Config.Settings or {}
 	local config = Config.Settings
 
-	-- Without this the keybind would show "P" while the menu still uses RightControl
+	-- Без этого в настройках клавиш будет отображаться «P», 
+	-- хотя в меню по-прежнему используется клавиша «Control» справа
 	if typeof(config.MenuKey) ~= "EnumItem" then
 		config.MenuKey = Enum.KeyCode.RightControl
 	end
 
-	-- The keybind callback only fires on rebind, so apply the saved key now
+	-- Обратный вызов функции привязки клавиш срабатывает только при перенастройке, 
+	-- поэтому примените сохраненную привязку прямо сейчас
 	local function applyMenuKey(key: Enum.KeyCode): boolean
 		local windowReference = State.Window or window
 		local setMenuKey = GetOptionalMethod(windowReference, "SetMenuKey")
 		if not setMenuKey then
-			warn("[KantHub] UI window does not expose SetMenuKey.")
+			warn("[AnonymX] UI window does not expose SetMenuKey.")
 			return false
 		end
 
@@ -3223,15 +3225,15 @@ local function CreateCreditsTab(window)
 	)
 
 	tab:CreateSection("Official Sources")
-	addLink("ScriptBlox Profile", "https://scriptblox.com/u/CrackRBX")
-	addLink("RScript Profile", "https://rscripts.net/@crackrbx")
-	addLink("GitHub Repository", "https://github.com/Crack-rbx/KantHub/")
+	addLink("ScriptBlox Profile", "https://scriptblox.com/u/Crack_rbx")
+	addLink("GitHub Repository", "https://github.com/Crack-rbx/Scripts")
 
 	return tab
 end
 
 local function Build(UI, window, Config)
-	-- one statement per tab keeps the on-screen order deterministic
+	-- одно выражение на каждую вкладку позволяет сохранить детерминированный 
+	-- порядок отображения на экране
 	local tabs = {}
 	tabs.ESP       = CreateOverlayTab(UI, window, Config)
 	tabs.Aimbot    = CreateAimTab(UI, window, Config)
@@ -3244,9 +3246,9 @@ local function Build(UI, window, Config)
 end
 
 ---------------------------------------------------------------------
--- PUBLIC API
+-- ОБЩЕДОСТУПНЫЙ API
 ---------------------------------------------------------------------
--- Returns (true, tabs) on success or (false, message) on failure.
+-- Возвращает (true, tabs) в случае успеха или (false, message) в случае сбоя.
 function UIBuilder.Init(UI, window, Config, Context)
 	if State.Initialized then
 		return true, State.Tabs
@@ -3430,7 +3432,7 @@ local script = G2L["3"];
 	
 		if not results[1] then
 			local message = tostring(results[2])
-			warn(("[KantHub] %s failed: %s"):format(tostring(label), message))
+			warn(("[AnonymX] %s failed: %s"):format(tostring(label), message))
 			return false, message
 		end
 	
@@ -3443,7 +3445,7 @@ local script = G2L["3"];
 		end
 	
 		if not signal or type(signal.Connect) ~= "function" then
-			warn(("[KantHub] Invalid signal: %s"):format(tostring(label or "unknown")))
+			warn(("[AnonymX] Invalid signal: %s"):format(tostring(label or "unknown")))
 			return nil
 		end
 	
@@ -3524,7 +3526,7 @@ local script = G2L["3"];
 	
 		if not moduleScript then
 			if optional then
-				warn(("[KantHub] Optional module '%s' was not found."):format(moduleName))
+				warn(("[AnonymX] Optional module '%s' was not found."):format(moduleName))
 				return nil
 			end
 			error(("Module '%s' was not found."):format(moduleName), 2)
@@ -3543,7 +3545,7 @@ local script = G2L["3"];
 	
 		if type(result) ~= "table" then
 			if optional then
-				warn(("[KantHub] Module '%s' is unavailable in this executor."):format(moduleName))
+				warn(("[AnonymX] Module '%s' is unavailable in this executor."):format(moduleName))
 				return nil
 			end
 			error(("Module '%s' must return a table."):format(moduleName), 2)
@@ -3651,9 +3653,48 @@ local script = G2L["3"];
 	
 		State.Engine = engine
 	
-		engine.Config.Menuname.Title = "Kant Hub - Brazilian Army(Delta EB)"
-		engine.Config.Menuname.Sub = "Kant Hub"
+		engine.Config.Menuname.Title = "AnonymX | Brazilian Army [Delta EB]"
+		engine.Config.Menuname.Sub = "AnonymX"
 		engine.Config.MenuKey = Config.Settings.MenuKey
+		engine.Config.Theme = {
+			Background = Color3.fromRGB(11, 10, 16),
+			TopBar = Color3.fromRGB(15, 14, 21),
+			Sidebar = Color3.fromRGB(14, 13, 20),
+	
+			Card = Color3.fromRGB(27, 25, 37),
+			CardHover = Color3.fromRGB(36, 32, 48),
+	
+			Border = Color3.fromRGB(48, 44, 62),
+			BorderActive = Color3.fromRGB(112, 91, 153),
+	
+			Text = Color3.fromRGB(240, 237, 248),
+			SecondaryText = Color3.fromRGB(166, 159, 183),
+			DisabledText = Color3.fromRGB(105, 99, 119),
+	
+			-- Privacy Purple
+			Accent = Color3.fromRGB(167, 139, 250),
+			AccentHover = Color3.fromRGB(187, 163, 255),
+	
+			Toggle = Color3.fromRGB(58, 53, 73),
+	
+			Button = Color3.fromRGB(37, 33, 49),
+			ButtonHover = Color3.fromRGB(49, 43, 65),
+	
+			Scrollbar = Color3.fromRGB(91, 80, 119),
+			Floating = Color3.fromRGB(20, 18, 29),
+	
+			Danger = Color3.fromRGB(55, 25, 34),
+			DangerText = Color3.fromRGB(255, 130, 150),
+	
+			ThumbOn = Color3.fromRGB(20, 17, 30),
+			ThumbOff = Color3.fromRGB(220, 216, 232),
+	
+			OnAccentText = Color3.fromRGB(20, 16, 30),
+	
+			Success = Color3.fromRGB(105, 202, 151),
+			Warning = Color3.fromRGB(232, 183, 100),
+			Info = Color3.fromRGB(144, 155, 238),
+		}
 	
 		local createSuccess, windowOrError = SafeCall("Hub window creation", engine.CreateHub, engine)
 	
@@ -3724,7 +3765,7 @@ local script = G2L["3"];
 		State.Destroyed = true
 		State.Initializing = false
 	
-		print("[KantHub] Shutting down...")
+		print("[AnonymX] Shutting down...")
 	
 		Config.Settings.Fullbright = false
 		Config.Settings.AntiAFK = false
@@ -3766,7 +3807,7 @@ local script = G2L["3"];
 	
 		State.Initialized = false
 	
-		print("[KantHub] Shutdown completed.")
+		print("[AnonymX] Shutdown completed.")
 	
 		return true
 	end
@@ -3818,7 +3859,7 @@ local script = G2L["3"];
 			Connect(window.ScreenGui.Destroying, Destroy, "Window ScreenGui destroying")
 		end
 	
-		print("[KantHub] KantHub initialized successfully.")
+		print("[AnonymX] AnonymX initialized successfully.")
 	
 		return true
 	end
@@ -3829,7 +3870,7 @@ local script = G2L["3"];
 	local initialized, initializationError = Initialize()
 	
 	if not initialized then
-		warn("[KantHub] Initialization failed: " .. tostring(initializationError))
+		warn("[AnonymX] Initialization failed: " .. tostring(initializationError))
 		return
 	end
 	
